@@ -169,9 +169,8 @@
 
   function load(name, { fromHash = false } = {}) {
     tab = name;
-    document.querySelectorAll(".tabs a").forEach((a) => a.setAttribute("aria-current", String(a.dataset.tab === tab)));
-    // Upcoming releases page for movies and games (TV has no reliable premiere dates).
-    $("soon-link").hidden = tab === "tv";
+    document.querySelectorAll(".tabs a[data-tab]").forEach((a) => a.setAttribute("aria-current", String(a.dataset.tab === tab)));
+    // Upcoming releases for the current tab (TV has no coming-soon page, so it uses movies).
     $("soon-link").href = `${tab === "games" ? "games" : "movies"}/coming-soon/`;
     $("player").innerHTML = `<div class="player-empty">Loading…</div>`;
     $("hero-title").textContent = ""; $("hero-sub").textContent = ""; $("hero-summary").hidden = true; $("hero-actions").hidden = true;
@@ -191,7 +190,7 @@
       .catch(() => { if (tab === name) showEmpty(location.protocol === "file:" ? "Serve this folder instead of opening the file directly (see README)." : TABS[tab].empty); });
   }
 
-  document.querySelectorAll(".tabs a").forEach((a) => a.addEventListener("click", (e) => {
+  document.querySelectorAll(".tabs a[data-tab]").forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault();
     if (a.dataset.tab !== tab) load(a.dataset.tab);
   }));
