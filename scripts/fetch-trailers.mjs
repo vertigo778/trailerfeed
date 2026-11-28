@@ -389,7 +389,41 @@ export async function addSummaries(trailers, { tmdbKey, fetchFn = fetch, now = n
       else delete t.summary;
     }
   }
+  if (type === "movie" && tmdbKey) await applyUsReleaseDates(trailers, { tmdbKey, fetchFn, now });
   return trailers;
+}
+
+// TMDB's main release_date is often another country's (a film opening Dec 16 abroad and Dec 18 in
+// the US). Pick the US date from TMDB's release dates: theatrical first, or digital first for
+// streamer uploads. Rechecked each run for recent and upcoming films, since dates move.
+export function pickUsDate(results = [], streaming = false) {
+  const us = results.find((r) => r.iso_3166_1 === "US");
+  if (!us) return "";
+  const order = streaming ? [4, 3, 2, 6] : [3, 2, 4, 6]; // 2 limited, 3 theatrical, 4 digital, 6 TV
+  for (const type of order) {
+    const dates = (us.release_dates || []).filter((d) => d.type === type && d.release_date).map((d) => d.release_date.slice(0, 10)).sort();
+    if (dates.length) return dates[0];
+  }
+  return "";
+}
+
+export async function applyUsReleaseDates(trailers, { tmdbKey, fetchFn = fetch, now = new Date() }) {
+  const bearer = tmdbKey.length > 40;
+  const cutoff = new Date(now - 120 * 864e5).toISOString().slice(0, 10);
+  const byId = new Map();
+  for (const t of trailers) if (t.tmdbId && (!t.releaseDate || t.releaseDate >= cutoff)) (byId.get(t.tmdbId) || byId.set(t.tmdbId, []).get(t.tmdbId)).push(t);
+  for (const [id, list] of byId) {
+    try {
+      const url = new URL(`https://api.themoviedb.org/3/movie/${id}/release_dates`);
+      if (!bearer) url.searchParams.set("api_key", tmdbKey);
+      const res = await fetchFn(url, bearer ? { headers: { Authorization: `Bearer ${tmdbKey}` } } : undefined);
+      if (!res.ok) throw new Error(`TMDB release dates failed (${res.status})`);
+      const { results = [] } = await res.json();
+      const streaming = list.some((t) => STREAMERS.has((t.channelTitle || "").toLowerCase()));
+      const date = pickUsDate(results, streaming);
+      if (date) for (const t of list) { t.releaseDate = date; t.releaseRegion = "US"; }
+    } catch (e) { console.warn(e.message); }
+  }
 }
 
 // Streamers post both films and shows: drop what TMDB says belongs in the other feed. In
