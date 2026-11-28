@@ -154,12 +154,18 @@ test("addSummaries uses TMDB once per movie, then falls back to the description"
   const calls = [];
   const fetchFn = async (url) => {
     const q = url.searchParams.get("query");
+    if (url.pathname === "/3/movie/1/release_dates") {
+      return { ok: true, json: async () => ({ results: [
+        { iso_3166_1: "GB", release_dates: [{ type: 3, release_date: "2026-12-16T00:00:00.000Z" }] },
+        { iso_3166_1: "US", release_dates: [{ type: 1, release_date: "2026-12-14T00:00:00.000Z" }, { type: 3, release_date: "2026-12-18T00:00:00.000Z" }] } ] }) };
+    }
+    if (url.pathname.endsWith("/release_dates")) return { ok: true, json: async () => ({ results: [] }) };
     if (url.pathname.endsWith("/tv")) {
       return { ok: true, json: async () => ({ results: q === "The Murder Case" ? [{ name: "The Murder Case", first_air_date: "2026-11-30" }] : [] }) };
     }
     calls.push(q);
     const results = q === "Avengers: Doomsday"
-      ? [{ id: 1, title: "Avengers: Doomsday", overview: "Doom arrives.", release_date: "2026-12-18", popularity: 99 },
+      ? [{ id: 1, title: "Avengers: Doomsday", overview: "Doom arrives.", release_date: "2026-12-16", popularity: 99 },
          { id: 2, title: "Avengers: Doomsday Fan Cut", overview: "x", release_date: "2026-01-01", popularity: 1 }]
       : [];
     return { ok: true, json: async () => ({ results }) };
@@ -177,7 +183,8 @@ test("addSummaries uses TMDB once per movie, then falls back to the description"
   assert.equal(trailers[4].tmdbId, undefined); // stale fuzzy match cleared
   assert.equal(trailers[4].summary, undefined);
   assert.equal(trailers[0].summary, "Doom arrives.");
-  assert.equal(trailers[1].releaseDate, "2026-12-18");
+  assert.equal(trailers[1].releaseDate, "2026-12-18"); // US theatrical date, not TMDB's main (UK) date
+  assert.equal(trailers[1].releaseRegion, "US");
   assert.equal(trailers[2].summary, "Two brothers chase a dream.");
   const noKey = [{ id: "d", title: "X | Trailer", descriptionSummary: "Fallback." }];
   await addSummaries(noKey, {});
@@ -232,4 +239,13 @@ test("the games feed merges an update's trailer into the game's", () => {
   ];
   assert.deepEqual(dedupe(list, CATEGORIES.games).map((t) => t.id), ["b"]);
   assert.deepEqual(dedupe(list, CATEGORIES.movies).map((t) => t.id), ["a", "b"]);
+});
+
+import { pickUsDate } from "../fetch-trailers.mjs";
+test("pickUsDate prefers US theatrical, or digital for streamers", () => {
+  const r = [{ iso_3166_1: "US", release_dates: [
+    { type: 2, release_date: "2026-11-01T00:00:00.000Z" }, { type: 4, release_date: "2026-11-20T00:00:00.000Z" } ] }];
+  assert.equal(pickUsDate(r), "2026-11-01");
+  assert.equal(pickUsDate(r, true), "2026-11-20");
+  assert.equal(pickUsDate([{ iso_3166_1: "FR", release_dates: [{ type: 3, release_date: "2026-11-01" }] }]), "");
 });

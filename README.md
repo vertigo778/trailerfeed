@@ -40,7 +40,7 @@ The key is only ever read by the Action. It never goes into the site or the repo
 
 ### 2b. (Optional) TMDB key for movie summaries
 
-Each trailer shows a short plot summary. Without a TMDB key, it comes from the first plot-like paragraph of the YouTube description, which many uploads don't have. With a key, it comes from [The Movie Database](https://www.themoviedb.org/), which also adds the release date.
+Each trailer shows a short plot summary. Without a TMDB key, it comes from the first plot-like paragraph of the YouTube description, which many uploads don't have. With a key, it comes from [The Movie Database](https://www.themoviedb.org/), which also adds the release date. Movie release dates are the US dates from TMDB's per-country release list (theatrical, or digital for streamer uploads), rechecked every run for recent and upcoming films, so a film that opens abroad first still shows its US date.
 
 1. Create a free account at themoviedb.org, then go to **Settings → API** and request an API key (choose "Developer", personal use).
 2. Copy the **API Key** (or the longer **API Read Access Token**; either works).
