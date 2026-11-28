@@ -170,6 +170,9 @@
   function load(name, { fromHash = false } = {}) {
     tab = name;
     document.querySelectorAll(".tabs a").forEach((a) => a.setAttribute("aria-current", String(a.dataset.tab === tab)));
+    // Upcoming releases page for movies and games (TV has no reliable premiere dates).
+    $("soon-link").hidden = tab === "tv";
+    $("soon-link").href = `${tab === "games" ? "games" : "movies"}/coming-soon/`;
     $("player").innerHTML = `<div class="player-empty">Loading…</div>`;
     $("hero-title").textContent = ""; $("hero-sub").textContent = ""; $("hero-summary").hidden = true; $("hero-actions").hidden = true;
     $("weeks").innerHTML = ""; $("more-weeks").hidden = true; trailers = []; weeksShown = WEEKS_PER_PAGE;

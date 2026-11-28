@@ -136,3 +136,8 @@ a.updated:hover { color: var(--text); }
 .subscribe-form input[type=email]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .subscribe-form button { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+
+/* Small "Coming soon" link beside the feed heading */
+.soon-link { margin-left: 10px; font-family: system-ui, sans-serif; font-size: 0.85rem; font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap; vertical-align: middle; }
+.soon-link:hover { text-decoration: underline; }
+.soon-link[hidden] { display: none; }
