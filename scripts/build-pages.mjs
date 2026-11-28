@@ -180,7 +180,20 @@ const head = ({ depth, title, desc, url, image, ogType = "website", section, ld,
 
 const tabsNav = (section, up) => `<nav class="tabs" aria-label="Trailer type">${SECTIONS.map((s) => `<a href="${up}${s.dir}/" aria-current="${s === section}">${esc(s.tab)}</a>`).join("")}</nav>`;
 
-const footer = (up) => `  <footer class="foot">
+// Newsletter signup (Buttondown), shown above the footer on every generated page.
+export const SUBSCRIBE = `  <section class="subscribe" aria-labelledby="subscribe-title">
+    <h2 id="subscribe-title">The week's best trailers, every Friday</h2>
+    <p>One short email with the new movie, TV and game trailers worth watching. No spam; unsubscribe anytime.</p>
+    <form action="https://buttondown.com/api/emails/embed-subscribe/trailerfeed" method="post" target="_blank" class="subscribe-form">
+      <label class="visually-hidden" for="subscribe-email">Email address</label>
+      <input type="email" name="email" id="subscribe-email" placeholder="you@example.com" autocomplete="email" required>
+      <input type="hidden" name="embed" value="1">
+      <button type="submit" class="btn btn-tickets">Subscribe</button>
+    </form>
+  </section>
+`;
+
+const footer = (up) => `${SUBSCRIBE}  <footer class="foot">
     <div class="foot-brand"><img src="${up}brand/mark.svg" alt="" width="26" height="24"><span><strong>Trailerfeed</strong> · New movie, TV and game trailers, every day · <a href="mailto:help@trailerfeed.io">help@trailerfeed.io</a></span></div>
     <nav class="foot-links" aria-label="Site"><a href="${up}movies/">All movie trailers</a><a href="${up}tv/">All TV trailers</a><a href="${up}games/">All game trailers</a><a href="${up}about/">About</a><a href="${up}privacy/">Privacy policy</a><a href="${up}disclosure/">Affiliate disclosure</a><a href="${up}feed.xml">RSS</a></nav>
     <p class="disclosure">We may earn a commission from ticket and streaming links. <a href="${up}disclosure/">Learn more</a></p>
