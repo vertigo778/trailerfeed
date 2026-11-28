@@ -136,3 +136,6 @@ a.updated:hover { color: var(--text); }
 .subscribe-form input[type=email]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .subscribe-form button { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+
+/* "Coming soon" in the top menu: a plain link, not a tab */
+@media (max-width: 640px) { .tabs a { padding: 6px 8px; font-size: 0.86rem; white-space: nowrap; } }

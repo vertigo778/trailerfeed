@@ -178,7 +178,8 @@ const head = ({ depth, title, desc, url, image, ogType = "website", section, ld,
 </head>`;
 };
 
-const tabsNav = (section, up) => `<nav class="tabs" aria-label="Trailer type">${SECTIONS.map((s) => `<a href="${up}${s.dir}/" aria-current="${s === section}">${esc(s.tab)}</a>`).join("")}</nav>`;
+// The top menu: one link per tab, then Coming soon (games' list from the Games tab, movies' otherwise).
+const tabsNav = (section, up, soon = false) => `<nav class="tabs" aria-label="Trailer type">${SECTIONS.map((s) => `<a href="${up}${s.dir}/" aria-current="${!soon && s === section}">${esc(s.tab)}</a>`).join("")}<a href="${up}${section.key === "games" ? "games" : "movies"}/coming-soon/" aria-current="${soon}">Coming soon</a></nav>`;
 
 // Newsletter signup (Buttondown), shown above the footer on every generated page.
 export const SUBSCRIBE = `  <section class="subscribe" aria-labelledby="subscribe-title">
@@ -333,7 +334,7 @@ export function comingSoonPage(section, entries, { siteUrl, now = new Date() }) 
 <body>
   <header class="top">
     <a class="brand" href="../../"><img src="../../brand/logo.svg" alt="Trailerfeed" width="213" height="25"></a>
-    ${tabsNav(section, "../../")}
+    ${tabsNav(section, "../../", true)}
   </header>
   <main>
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../">${esc(section.label)}</a> › <span>Coming soon</span></nav>
