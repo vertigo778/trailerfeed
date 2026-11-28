@@ -126,3 +126,13 @@ a.updated:hover { color: var(--text); }
 .pager a, .hub-links a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
 .pager a:hover, .hub-links a:hover { text-decoration: underline; }
 .pager a:last-child:not(:first-child) { margin-left: auto; }
+
+/* Newsletter signup */
+.subscribe { max-width: 1200px; margin: 40px auto 0; padding: 22px 16px; border-top: 1px solid var(--line, #2a2d35); }
+.subscribe h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.subscribe p { margin: 0 0 12px; color: var(--muted); max-width: 60ch; }
+.subscribe-form { display: flex; gap: 8px; flex-wrap: wrap; max-width: 520px; }
+.subscribe-form input[type=email] { flex: 1 1 220px; min-width: 0; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line, #2a2d35); background: var(--card, #191b21); color: var(--text); font: inherit; }
+.subscribe-form input[type=email]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.subscribe-form button { border: 0; cursor: pointer; font: inherit; font-weight: 600; }

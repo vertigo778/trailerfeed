@@ -20,6 +20,9 @@
     load("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID));
     // Count ticket and watch button clicks as "affiliate_click" (kind = tickets or watch), so GA4
     // shows which titles send people to Fandango and the streamers.
+    document.addEventListener("submit", function (e) {
+      if (e.target.closest && e.target.closest(".subscribe-form")) window.gtag("event", "newsletter_signup", { transport_type: "beacon" });
+    });
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a.btn-tickets, a.btn-watch");
       if (!a) return;
