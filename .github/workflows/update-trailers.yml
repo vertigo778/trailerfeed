@@ -2,7 +2,9 @@ name: Update trailers
 
 on:
   schedule:
-    - cron: "17 9 * * *" # daily at 09:17 UTC
+    # Three times a day, every 8 hours. GitHub often starts scheduled runs hours late, so the
+    # runs are spread evenly rather than timed to the clock.
+    - cron: "17 1,9,17 * * *"
   workflow_dispatch: # lets you run it by hand from the Actions tab
     inputs:
       backfill_weeks:
@@ -21,11 +23,11 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Fetch new popular trailers
         env:
@@ -54,6 +56,15 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL }}
         run: node scripts/build-pages.mjs
+
+      - name: Email subscribers about new movie trailers
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          NEWSLETTER_STATUS: ${{ vars.NEWSLETTER_STATUS }} # set to "draft" to review emails in Buttondown before they go out
+          NEWSLETTER_MAX_AGE_DAYS: ${{ vars.NEWSLETTER_MAX_AGE_DAYS }}
+          BACKFILL_WEEKS: ${{ inputs.backfill_weeks }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: node scripts/email-new-trailers.mjs
 
       - name: Commit data if it changed
         run: |

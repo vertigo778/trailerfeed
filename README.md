@@ -2,7 +2,7 @@
 
 A static website that shows the newest popular movie, TV and video game trailers from YouTube, in three tabs. The newest trailer is embedded at the top of the page; the rest are listed below, sortable by newest or most viewed.
 
-There is no server. A GitHub Action runs once a day, asks the YouTube Data API for new popular official trailers, and commits the results to `data/trailers.json`. Cloudflare Pages (or GitHub Pages) serves the site, which reads that file.
+There is no server. A GitHub Action runs three times a day, asks the YouTube Data API for new popular official trailers, and commits the results to `data/trailers.json`. Cloudflare Pages (or GitHub Pages) serves the site, which reads that file.
 
 ```
 index.html, style.css, app.js     the site
@@ -59,7 +59,7 @@ The site is plain files with relative paths, so either host works, and both can 
 3. Build settings: Framework preset **None**, Build command **empty**, Build output directory **`/`**. Production branch **main**.
 4. Click **Save and Deploy**. The site will be at `https://<project-name>.pages.dev/`. To use your own domain, open the project's **Custom domains** tab.
 
-Cloudflare redeploys on every push to `main`, including the daily data commit, so the feed updates on its own. That's about 30 deploys a month, well under the free plan's 500 builds. `_headers` tells Cloudflare to cache `data/trailers.json` for only 5 minutes, so new trailers show up quickly.
+Cloudflare redeploys on every push to `main`, including the daily data commit, so the feed updates on its own. That's about 90 deploys a month, well under the free plan's 500 builds. `_headers` tells Cloudflare to cache `data/trailers.json` for only 5 minutes, so new trailers show up quickly.
 
 **GitHub Pages**
 
@@ -67,7 +67,7 @@ Cloudflare redeploys on every push to `main`, including the daily data commit, s
 
 ### 4. Run the first update
 
-**Actions → Update trailers → Run workflow**. After that it runs daily at 09:17 UTC. Each run commits the updated `data/trailers.json`, and Cloudflare (or GitHub Pages) republishes automatically.
+**Actions → Update trailers → Run workflow**. After that it runs three times a day (01:17, 09:17 and 17:17 UTC, though GitHub often starts scheduled runs a few hours late). Each run commits the updated `data/trailers.json`, and Cloudflare (or GitHub Pages) republishes automatically.
 
 If the workflow can't push, check **Settings → Actions → General → Workflow permissions** and choose **Read and write permissions**.
 
@@ -101,7 +101,7 @@ Trailers stay in the feed for 26 weeks (up to 1,000 per tab), so history builds 
 
 The daily run only searches the last 7 days. To fill in earlier weeks, open **Actions → Update trailers → Run workflow** and enter weeks in **backfill_weeks**, for example `1-6` (one to six weeks ago). Each past week is searched on its own, so every week gets its own most-viewed trailers.
 
-Each week costs about 1,100 of YouTube's 10,000 free daily quota units (11 searches across the three tabs), and the daily run uses about 1,100 more. So backfill at most about 7 weeks per day, for example `1-6` one day and `7-12` the next. If the quota runs out midway, the weeks already searched are kept, and the quota resets at midnight Pacific time.
+Each week costs about 1,100 of YouTube's 10,000 free daily quota units (11 searches across the three tabs), and each of the three regular runs uses about 1,100 more (about 3,300 a day). So backfill at most about 6 weeks per day, for example `1-6` one day and `7-12` the next. If the quota runs out midway, the weeks already searched are kept, and the quota resets at midnight Pacific time.
 
 You can tune this without editing code by adding repository **variables** (**Settings → Secrets and variables → Actions → Variables**), which the workflow already passes through: `SEARCH_WINDOW_DAYS`, `KEEP_DAYS`, `MIN_VIEWS`, `MAX_ITEMS`, `REGION_CODE`, `QUERIES` (separated by `|`), `ENGLISH_ONLY` (set to `false` to include every language and any channel), and `CHANNELS` (your own channel list, names separated by `|`), and `SAME_TRAILER_DAYS` (how close together two uploads of one movie must be to count as the same trailer, default 3).
 
@@ -177,3 +177,9 @@ Run the tests with:
 ```sh
 node --test scripts/test/*.test.mjs
 ```
+
+## Newsletter emails for new movie trailers
+
+After each run, `scripts/email-new-trailers.mjs` emails Buttondown subscribers about movie trailers (Movies tab only) that appeared since the last run. One email covers all new films from that run, one trailer per film, linking to each title page. `data/emailed.json` records every trailer id already handled, so no trailer is emailed twice, and backfill runs never send email. Only trailers uploaded in the last 3 days count as new (repo variable `NEWSLETTER_MAX_AGE_DAYS` changes that).
+
+To turn it on, add a repository secret `BUTTONDOWN_API_KEY` with the API key from Buttondown's **Settings → API**. Without the secret, the step only records ids and logs what it would have sent. To review emails before they go out, set the repo variable `NEWSLETTER_STATUS` to `draft`: each email is then saved as a Buttondown draft instead of sent. If Buttondown returns an error, the run still commits the trailer data, logs a warning, and retries the email on the next run.
