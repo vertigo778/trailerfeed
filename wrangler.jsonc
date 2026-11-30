@@ -1,9 +1,17 @@
-// Cloudflare Workers config: serves this folder as a static site (no Worker code).
+// Cloudflare Workers config: serves this folder as a static site, plus a small Worker
+// (worker/index.js) that starts the trailer refresh on GitHub on a schedule.
 {
   "name": "trailerfeed",
   "compatibility_date": "2025-09-01",
+  "main": "worker/index.js",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  // Three refreshes a day, every 8 hours (UTC). Cloudflare runs these on time; GitHub's own
+  // schedule in .github/workflows/update-trailers.yml is only a once-a-day backup.
+  "triggers": {
+    "crons": ["17 1,9,17 * * *"]
   },
   // Branch and pull request builds run `wrangler preview`, which requires this block.
   "previews": {}

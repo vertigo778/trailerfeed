@@ -15,6 +15,7 @@ data/pages.json                   every title page ever built, so pages stay up 
 content/notes/<tab>/<slug>.txt    optional: your own paragraphs for a title page
 config/links.json                 "Get tickets" / "Watch on" / "Where to watch" button links
 scripts/test/                     unit tests and sample data for local previews
+worker/index.js                   Cloudflare cron that starts the refresh on time
 .github/workflows/update-trailers.yml   the daily job
 ```
 
@@ -67,7 +68,7 @@ Cloudflare redeploys on every push to `main`, including the daily data commit, s
 
 ### 4. Run the first update
 
-**Actions → Update trailers → Run workflow**. After that it runs three times a day (01:17, 09:17 and 17:17 UTC, though GitHub often starts scheduled runs a few hours late). Each run commits the updated `data/trailers.json`, and Cloudflare (or GitHub Pages) republishes automatically.
+**Actions → Update trailers → Run workflow**. After that it runs three times a day (01:17, 09:17 and 17:17 UTC), started by a Cloudflare cron because GitHub often starts its own scheduled runs hours late. GitHub's schedule stays as a once-a-day backup that skips itself if the workflow ran in the last 6 hours. See "On-time runs" below. Each run commits the updated `data/trailers.json`, and Cloudflare (or GitHub Pages) republishes automatically.
 
 If the workflow can't push, check **Settings → Actions → General → Workflow permissions** and choose **Read and write permissions**.
 
@@ -183,3 +184,14 @@ node --test scripts/test/*.test.mjs
 After each run, `scripts/email-new-trailers.mjs` emails Buttondown subscribers about movie trailers (Movies tab only) that appeared since the last run. One email covers all new films from that run, one trailer per film, linking to each title page. `data/emailed.json` records every trailer id already handled, so no trailer is emailed twice, and backfill runs never send email. Only trailers uploaded in the last 3 days count as new (repo variable `NEWSLETTER_MAX_AGE_DAYS` changes that).
 
 To turn it on, add a repository secret `BUTTONDOWN_API_KEY` with the API key from Buttondown's **Settings → API**. Without the secret, the step only records ids and logs what it would have sent. To review emails before they go out, set the repo variable `NEWSLETTER_STATUS` to `draft`: each email is then saved as a Buttondown draft instead of sent. If Buttondown returns an error, the run still commits the trailer data, logs a warning, and retries the email on the next run.
+
+## On-time runs (Cloudflare cron)
+
+`worker/index.js` is a tiny Worker deployed with the site. Cloudflare runs its `scheduled` handler at the times in `wrangler.jsonc` (`triggers.crons`), and it asks GitHub to start the **Update trailers** workflow. Other requests never reach it: Cloudflare serves the static files first.
+
+It needs one Worker secret, `GITHUB_TOKEN`:
+
+1. GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**. Repository access: **Only select repositories → trailerfeed**. Permissions: **Actions → Read and write** (nothing else).
+2. Cloudflare dashboard → **Workers & Pages → trailerfeed → Settings → Variables and Secrets → Add**, type **Secret**, name `GITHUB_TOKEN`, value the token.
+
+When the token expires, the cron stops starting runs and only GitHub's once-a-day backup runs, so set a reminder to renew it.
