@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://trailerfeed.io/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://trailerfeed.io/movies/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://trailerfeed.io/tv/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://trailerfeed.io/games/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://trailerfeed.io/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://trailerfeed.io/movies/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://trailerfeed.io/tv/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://trailerfeed.io/about/</loc></url>
   <url><loc>https://trailerfeed.io/privacy/</loc></url>
   <url><loc>https://trailerfeed.io/disclosure/</loc></url>
+  <url><loc>https://trailerfeed.io/movies/the-take/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/voltron/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/star-wars-starfighter/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/our-fault-london/</loc><lastmod>2026-11-27</lastmod></url>
@@ -103,7 +104,10 @@
   <url><loc>https://trailerfeed.io/movies/week/2026-09-14/</loc><lastmod>2026-09-17</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/week/2026-09-07/</loc><lastmod>2026-09-13</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/week/2026-08-31/</loc><lastmod>2026-09-03</lastmod></url>
-  <url><loc>https://trailerfeed.io/movies/coming-soon/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://trailerfeed.io/movies/coming-soon/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://trailerfeed.io/tv/sunshine-girls/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://trailerfeed.io/tv/the-studio/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://trailerfeed.io/tv/the-gilded-age-episode-6/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/fatal-fury-city-of-the-wolves/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/the-murder-of-jonbenet-ramsey/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/lil-kev/</loc><lastmod>2026-11-23</lastmod></url>
@@ -183,6 +187,7 @@
   <url><loc>https://trailerfeed.io/tv/kill-jackie/</loc><lastmod>2026-09-02</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/s-w-a-t-exiles/</loc><lastmod>2026-09-02</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/outside/</loc><lastmod>2026-08-30</lastmod></url>
+  <url><loc>https://trailerfeed.io/tv/week/2026-11-30/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/week/2026-11-23/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/week/2026-11-16/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/week/2026-11-09/</loc><lastmod>2026-11-13</lastmod></url>
@@ -197,8 +202,12 @@
   <url><loc>https://trailerfeed.io/tv/week/2026-09-07/</loc><lastmod>2026-09-13</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/week/2026-08-31/</loc><lastmod>2026-09-02</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/week/2026-08-24/</loc><lastmod>2026-08-30</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/defilade/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/invincible-vs-agent-spider/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/kirby-and-the-world-beyond-pre-order/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://trailerfeed.io/games/freestyle-football-2/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://trailerfeed.io/games/warhammer-40-000-dawn-of-war-4/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/eldritch-empathy/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://trailerfeed.io/games/robo-fight/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://trailerfeed.io/games/cloudsphere/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://trailerfeed.io/games/fortnite/</loc><lastmod>2026-11-28</lastmod></url>
@@ -432,7 +441,7 @@
   <url><loc>https://trailerfeed.io/games/until-dawn-2/</loc><lastmod>2026-09-03</lastmod></url>
   <url><loc>https://trailerfeed.io/games/bodycam/</loc><lastmod>2026-09-02</lastmod></url>
   <url><loc>https://trailerfeed.io/games/the-expanse-osiris-reborn/</loc><lastmod>2026-08-31</lastmod></url>
-  <url><loc>https://trailerfeed.io/games/week/2026-11-30/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/week/2026-11-30/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://trailerfeed.io/games/week/2026-11-23/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://trailerfeed.io/games/week/2026-11-16/</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://trailerfeed.io/games/week/2026-11-09/</loc><lastmod>2026-11-13</lastmod></url>
@@ -446,5 +455,5 @@
   <url><loc>https://trailerfeed.io/games/week/2026-09-14/</loc><lastmod>2026-09-20</lastmod></url>
   <url><loc>https://trailerfeed.io/games/week/2026-09-07/</loc><lastmod>2026-09-13</lastmod></url>
   <url><loc>https://trailerfeed.io/games/week/2026-08-31/</loc><lastmod>2026-09-06</lastmod></url>
-  <url><loc>https://trailerfeed.io/games/coming-soon/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/coming-soon/</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>
