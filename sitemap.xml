@@ -7,7 +7,9 @@
   <url><loc>https://trailerfeed.io/about/</loc></url>
   <url><loc>https://trailerfeed.io/privacy/</loc></url>
   <url><loc>https://trailerfeed.io/disclosure/</loc></url>
+  <url><loc>https://trailerfeed.io/movies/marvel-s-iron-man/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/avengers-doomsday/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://trailerfeed.io/movies/the-eminence-in-shadow-lost-echoes/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/the-take/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/voltron/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/star-wars-starfighter/</loc><lastmod>2026-11-30</lastmod></url>
@@ -90,7 +92,7 @@
   <url><loc>https://trailerfeed.io/movies/band-of-brothers-legacy/</loc><lastmod>2026-09-03</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/being-heumann/</loc><lastmod>2026-09-02</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/street-fighter/</loc><lastmod>2026-09-01</lastmod></url>
-  <url><loc>https://trailerfeed.io/movies/week/2026-11-30/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://trailerfeed.io/movies/week/2026-11-30/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/week/2026-11-23/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/week/2026-11-16/</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/week/2026-11-09/</loc><lastmod>2026-11-12</lastmod></url>
@@ -105,6 +107,7 @@
   <url><loc>https://trailerfeed.io/movies/week/2026-09-07/</loc><lastmod>2026-09-13</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/week/2026-08-31/</loc><lastmod>2026-09-03</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/coming-soon/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://trailerfeed.io/tv/power-origins/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/sunshine-girls/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/the-studio/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/the-take/</loc><lastmod>2026-12-01</lastmod></url>
@@ -189,7 +192,7 @@
   <url><loc>https://trailerfeed.io/tv/kill-jackie/</loc><lastmod>2026-09-02</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/s-w-a-t-exiles/</loc><lastmod>2026-09-02</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/outside/</loc><lastmod>2026-08-30</lastmod></url>
-  <url><loc>https://trailerfeed.io/tv/week/2026-11-30/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://trailerfeed.io/tv/week/2026-11-30/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/week/2026-11-23/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/week/2026-11-16/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/week/2026-11-09/</loc><lastmod>2026-11-13</lastmod></url>
