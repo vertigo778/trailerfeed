@@ -249,3 +249,25 @@ test("pickUsDate prefers US theatrical, or digital for streamers", () => {
   assert.equal(pickUsDate(r, true), "2026-11-20");
   assert.equal(pickUsDate([{ iso_3166_1: "FR", release_dates: [{ type: 3, release_date: "2026-11-01" }] }]), "");
 });
+
+test("game trailers from IGN stay out of the movie feed", async () => {
+  const { isGameInMovies, CATEGORIES: C, dropWrongFeed: drop } = await import("../fetch-trailers.mjs");
+  const ironMan = { id: "g1", channelTitle: "IGN", title: "Marvel's Iron Man - Official Reveal Teaser Trailer",
+    descriptionSummary: "Take a look at the Reveal Teaser Trailer for Marvel's Iron Man, an upcoming third-person action game developed by EA Motive." };
+  const tombRaider = { id: "g2", channelTitle: "IGN", title: "Tomb Raider: Legacy of Atlantis - Official 30th Anniversary Teaser Trailer",
+    descriptionSummary: "Tomb Raider: Legacy of Atlantis launches on February 12, 2027, for PlayStation 5 (PS5), Xbox Series X|S, and PC (Steam)." };
+  const unknownIgn = { id: "g3", channelTitle: "IGN", title: "Helldivers 2 - Official 'Secrets Beneath the Sands' Teaser Trailer", descriptionSummary: "" };
+  const igMovie = { id: "m1", channelTitle: "IGN", title: "Dune: Part Three - Exclusive Teaser Trailer (2026)", tmdbId: 1170608 };
+  // "Open World" in a film title, and a film based on a game that TMDB knows, are movies.
+  const jumanji = { id: "m2", channelTitle: "Sony Pictures Entertainment", title: "JUMANJI: OPEN WORLD - New Trailer (4K)" };
+  const adaptation = { id: "m3", channelTitle: "Legendary", title: "Street Fighter | Official Trailer", tmdbId: 1, descriptionSummary: "Based on the video game." };
+  assert.equal(isGameInMovies(ironMan, ""), true);
+  assert.equal(isGameInMovies(tombRaider, ""), true);
+  assert.equal(isGameInMovies(unknownIgn, "key"), true);
+  assert.equal(isGameInMovies(unknownIgn, ""), false); // without TMDB there is no way to tell
+  for (const t of [igMovie, jumanji, adaptation]) assert.equal(isGameInMovies(t, "key"), false, t.title);
+  const list = [ironMan, tombRaider, unknownIgn, igMovie, jumanji, adaptation].map((t) => ({ ...t }));
+  assert.deepEqual(drop(list, C.movies, "key").map((t) => t.id), ["m1", "m2", "m3"]);
+  // Games and TV run before movies, so the movie feed skips what the games feed claimed.
+  assert.deepEqual(Object.keys(C), ["tv", "games", "movies"]);
+});
