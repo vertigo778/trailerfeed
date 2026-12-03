@@ -66,6 +66,18 @@ const REJECT = {
   tv: new RegExp(GAME_WORDS, "i"),
   games: null,
 };
+// Game trailers described as games: the hint the movie feed uses to keep them out. Only applied to
+// uploads TMDB can't match to a film, since film descriptions may say "based on the video game".
+// ("Open world" alone is a film title: Jumanji: Open World.)
+const GAME_HINT = new RegExp([
+  String.raw`\b(video ?games?|(action|adventure|horror|survival|shooter|fighting|racing|sports|strategy|puzzle|platform(er)?|rpg|role-playing|roguelike|roguelite|co-?op|multiplayer|mobile|indie|open[\s-]world|third-person|first-person) games?)\b`,
+  String.raw`\b(gameplay|playable|ps5|ps4|ps vr2|playstation|xbox|nintendo|switch 2|steam|epic games store|dlc|early access|wishlist|pre-?order|season pass|battle pass|game awards)\b`,
+].join("|"), "i");
+export const looksLikeGame = (t) => GAME_HINT.test(`${t.title || ""} ${t.descriptionSummary || ""}`);
+// Trailer channels that post more game trailers than film ones. Their uploads stay in the movie
+// feed only when TMDB knows the film.
+const GAME_AGGREGATORS = new Set(["ign", "gamespot"]);
+
 // Clickbait-style titles (emoji, ending in "!") are almost never official uploads.
 const EMOJI = /\p{Extended_Pictographic}|!\s*$/u;
 
@@ -74,9 +86,9 @@ const STREAMERS = new Set(["netflix", "prime video", "apple tv", "hbo max", "max
 const AGGREGATORS = ["ign", "gamespot", "rotten tomatoes tv", "rotten tomatoes trailers", "kinocheck.com"];
 
 // The three feeds. Movies use CONFIG as is; TV and games override what differs.
-// TV runs first so the movie feed can skip anything the TV feed claimed (a streamer title can
-// match both a film and a show on TMDB).
-export const CATEGORIES = {
+// TV and games run before movies so the movie feed skips anything they claimed (a streamer title
+// can match both a film and a show on TMDB, and IGN posts game and film trailers alike).
+const FEEDS = {
   tv: {
     ...CONFIG,
     category: "tv",
@@ -111,6 +123,7 @@ export const CATEGORIES = {
     aggregatorMustMatch: new RegExp(`${GAME_WORDS}|\\b(launch|reveal|announcement|announce|release date) trailer\\b`, "i"),
   },
 };
+export const CATEGORIES = { tv: FEEDS.tv, games: FEEDS.games, movies: FEEDS.movies };
 
 export function isTrailer(snippet, config = CONFIG) {
   const text = `${snippet.title} ${snippet.channelTitle}`;
@@ -430,8 +443,17 @@ export async function applyUsReleaseDates(trailers, { tmdbKey, fetchFn = fetch, 
 // English-only mode also drop titles whose original language isn't English (streamers post
 // international titles with English names), and streamer uploads TMDB can't identify, since
 // that's where those international titles came from.
+// Game trailers that slipped into the movie feed: anything TMDB can't match to a film that reads
+// like a game, and IGN/GameSpot uploads TMDB can't match at all (when a TMDB key is set).
+export function isGameInMovies(t, tmdbKey) {
+  if (t.tmdbId) return false;
+  if (looksLikeGame(t)) return true;
+  return Boolean(tmdbKey) && GAME_AGGREGATORS.has((t.channelTitle || "").toLowerCase());
+}
+
 export function dropWrongFeed(trailers, config, tmdbKey) {
-  const wrongFeed = (t) => (config.category === "movies" && t.isTv) || (config.category === "tv" && t.isMovie);
+  const wrongFeed = (t) => (config.category === "movies" && t.isTv) || (config.category === "tv" && t.isMovie) ||
+    (config.category === "movies" && isGameInMovies(t, tmdbKey));
   const foreign = (t) => config.englishOnly && config.tmdbType && tmdbKey && (
     (t.tmdbId && t.originalLanguage && t.originalLanguage !== "en") ||
     (!t.tmdbId && STREAMERS.has((t.channelTitle || "").toLowerCase())));
