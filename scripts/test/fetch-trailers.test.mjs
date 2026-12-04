@@ -271,3 +271,12 @@ test("game trailers from IGN stay out of the movie feed", async () => {
   // Games and TV run before movies, so the movie feed skips what the games feed claimed.
   assert.deepEqual(Object.keys(C), ["tv", "games", "movies"]);
 });
+
+test("a game's trailer from a film channel is caught by the games feed's names", async () => {
+  const { gameKeys, namedLikeGame } = await import("../fetch-trailers.mjs");
+  const games = gameKeys([{ title: "Marvel's Iron Man - Official Reveal Trailer" }, { title: "GTA 6 - Official Trailer" }]);
+  // Marvel Entertainment's upload: curly apostrophe, no game words anywhere.
+  assert.equal(namedLikeGame({ title: "Marvel’s Iron Man | Official Reveal Trailer" }, games), true);
+  assert.equal(namedLikeGame({ title: "Avengers: Doomsday | Final Trailer" }, games), false);
+  assert.equal(namedLikeGame({ title: "Iron Man | Official Trailer" }, games), false);
+});

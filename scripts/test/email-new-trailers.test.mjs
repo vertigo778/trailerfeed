@@ -40,3 +40,16 @@ test("sendEmail posts to Buttondown and surfaces errors", async () => {
   const bad = async () => ({ ok: false, status: 400, text: async () => "nope" });
   await assert.rejects(sendEmail({ apiKey: "k", subject: "S", body: "B", fetchImpl: bad }), /400/);
 });
+
+test("game trailers in the movie feed are never emailed", async () => {
+  const { pickNew } = await import("../email-new-trailers.mjs");
+  const { gameKeys } = await import("../fetch-trailers.mjs");
+  const now = new Date("2026-12-04T01:20:00Z");
+  const games = gameKeys([{ title: "Marvel's Iron Man - Official Reveal Trailer" }]);
+  const feed = [
+    { id: "a", title: "Marvel’s Iron Man | Official Reveal Trailer", channelTitle: "Marvel Entertainment", publishedAt: "2026-12-03T16:00:13Z", views: 8e6 },
+    { id: "b", title: "River | Official Trailer 2", channelTitle: "Universal Pictures", publishedAt: "2026-12-03T15:00:00Z", views: 1e6, tmdbId: 1 },
+    { id: "c", title: "Phantom Blade Zero - Official Launch Trailer", channelTitle: "IGN", publishedAt: "2026-12-03T15:00:00Z", views: 1e6, descriptionSummary: "Check out action-packed gameplay." },
+  ];
+  assert.deepEqual(pickNew(feed, {}, { now, games }).map((t) => t.id), ["b"]);
+});

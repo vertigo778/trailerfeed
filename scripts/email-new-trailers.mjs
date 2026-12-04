@@ -13,16 +13,20 @@ import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { trailerType } from "./build-pages.mjs";
+import { gameKeys, namedLikeGame, isGameInMovies } from "./fetch-trailers.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const KEEP_IDS_DAYS = 120; // forget handled ids after this long (the feed keeps 26 weeks, but only recent ones can be new)
 
 // Which trailers in the feed should go out: not handled before, and uploaded recently.
-export function pickNew(trailers, emailed, { now = new Date(), maxAgeDays = 3 } = {}) {
+// Game trailers never go out, even if one slips into the movie feed: no TMDB film match plus a
+// game's name (from the games feed) or a game-like description.
+export function pickNew(trailers, emailed, { now = new Date(), maxAgeDays = 3, games = new Set() } = {}) {
   const cutoff = now.getTime() - maxAgeDays * 86400000;
   const seen = new Set();
+  const game = (t) => !t.tmdbId && (namedLikeGame(t, games) || isGameInMovies(t, ""));
   return trailers
-    .filter((t) => t.id && !emailed[t.id] && Date.parse(t.publishedAt) >= cutoff)
+    .filter((t) => t.id && !emailed[t.id] && Date.parse(t.publishedAt) >= cutoff && !game(t))
     .sort((a, b) => (b.views || 0) - (a.views || 0))
     .filter((t) => { // one entry per film; the most-viewed new trailer wins
       const key = t.movieSlug || t.id;
@@ -100,7 +104,9 @@ async function main() {
     console.log("Backfill run: recording found trailers without emailing.");
     return markAll();
   }
-  const items = pickNew(feed.trailers, emailed, { now, maxAgeDays: Number(process.env.NEWSLETTER_MAX_AGE_DAYS) || 3 });
+  let games = new Set();
+  try { games = gameKeys(JSON.parse(await readFile(path.join(ROOT, "data", "games.json"), "utf8")).trailers); } catch {}
+  const items = pickNew(feed.trailers, emailed, { now, maxAgeDays: Number(process.env.NEWSLETTER_MAX_AGE_DAYS) || 3, games });
   if (!items.length) {
     console.log("No new movie trailers to email.");
     return markAll();

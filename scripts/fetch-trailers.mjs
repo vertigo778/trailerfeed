@@ -451,6 +451,19 @@ export function isGameInMovies(t, tmdbKey) {
   return Boolean(tmdbKey) && GAME_AGGREGATORS.has((t.channelTitle || "").toLowerCase());
 }
 
+// Game names in the games feed. A movie-feed upload TMDB can't match to a film, named like one of
+// these, is that game's trailer posted by a film channel (Marvel Entertainment posts its games'
+// trailers, with descriptions that never say "game").
+export function gameKeys(gameTrailers = []) {
+  return new Set(gameTrailers.map((t) => movieKey(t.title)).filter((k) => k.split(" ").length >= 2));
+}
+export function namedLikeGame(t, keys) {
+  if (!keys?.size) return false;
+  const k = movieKey(t.title);
+  for (const g of keys) if (sameMovie(g, k)) return true;
+  return false;
+}
+
 export function dropWrongFeed(trailers, config, tmdbKey) {
   const wrongFeed = (t) => (config.category === "movies" && t.isTv) || (config.category === "tv" && t.isMovie) ||
     (config.category === "movies" && isGameInMovies(t, tmdbKey));
@@ -469,6 +482,12 @@ async function updateCategory(config, apiKey, tmdbKey, claimed = new Set(), back
   const trailers = merge(current.trailers || [], fresh, { config });
   await addSummaries(trailers, { tmdbKey, type: config.tmdbType });
   dropWrongFeed(trailers, config, tmdbKey);
+  if (config.category === "movies") {
+    // The games feed ran just before this, so its file is current.
+    let games = new Set();
+    try { games = gameKeys(JSON.parse(await readFile(path.join(ROOT, "data", "games.json"), "utf8")).trailers); } catch {}
+    for (let i = trailers.length - 1; i >= 0; i--) if (!trailers[i].tmdbId && namedLikeGame(trailers[i], games)) trailers.splice(i, 1);
+  }
   for (let i = trailers.length - 1; i >= 0; i--) if (claimed.has(trailers[i].id)) trailers.splice(i, 1);
   for (const t of trailers) claimed.add(t.id);
   const out = { updatedAt: new Date().toISOString(), count: trailers.length, trailers };
