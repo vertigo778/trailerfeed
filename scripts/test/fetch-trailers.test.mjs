@@ -280,3 +280,12 @@ test("a game's trailer from a film channel is caught by the games feed's names",
   assert.equal(namedLikeGame({ title: "Avengers: Doomsday | Final Trailer" }, games), false);
   assert.equal(namedLikeGame({ title: "Iron Man | Official Trailer" }, games), false);
 });
+
+test("game season trailers stay out of the TV feed", async () => {
+  const { CATEGORIES: C, dropWrongFeed: drop } = await import("../fetch-trailers.mjs");
+  const list = [
+    { id: "g", channelTitle: "IGN", title: "Gears of War: E-Day - Official Season 2 Trailer", descriptionSummary: "Don't miss the Season 2 Trailer for Gears of War: E-Day, the latest third-person action shooter." },
+    { id: "s", channelTitle: "Rotten Tomatoes TV", title: "The Gilded Age Season 4 Episode 6 Trailer", descriptionSummary: "US Air Date: December 6, 2026 Network: HBO & HBO Max" },
+  ];
+  assert.deepEqual(drop(list, C.tv, "key").map((t) => t.id), ["s"]);
+});

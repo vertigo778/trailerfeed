@@ -443,7 +443,7 @@ export async function applyUsReleaseDates(trailers, { tmdbKey, fetchFn = fetch, 
 // English-only mode also drop titles whose original language isn't English (streamers post
 // international titles with English names), and streamer uploads TMDB can't identify, since
 // that's where those international titles came from.
-// Game trailers that slipped into the movie feed: anything TMDB can't match to a film that reads
+// Game trailers that slipped into the movie or TV feed (game "Season 8" updates read like TV): anything TMDB can't match to a film that reads
 // like a game, and IGN/GameSpot uploads TMDB can't match at all (when a TMDB key is set).
 export function isGameInMovies(t, tmdbKey) {
   if (t.tmdbId) return false;
@@ -466,7 +466,7 @@ export function namedLikeGame(t, keys) {
 
 export function dropWrongFeed(trailers, config, tmdbKey) {
   const wrongFeed = (t) => (config.category === "movies" && t.isTv) || (config.category === "tv" && t.isMovie) ||
-    (config.category === "movies" && isGameInMovies(t, tmdbKey));
+    ((config.category === "movies" || config.category === "tv") && isGameInMovies(t, tmdbKey));
   const foreign = (t) => config.englishOnly && config.tmdbType && tmdbKey && (
     (t.tmdbId && t.originalLanguage && t.originalLanguage !== "en") ||
     (!t.tmdbId && STREAMERS.has((t.channelTitle || "").toLowerCase())));
@@ -482,8 +482,8 @@ async function updateCategory(config, apiKey, tmdbKey, claimed = new Set(), back
   const trailers = merge(current.trailers || [], fresh, { config });
   await addSummaries(trailers, { tmdbKey, type: config.tmdbType });
   dropWrongFeed(trailers, config, tmdbKey);
-  if (config.category === "movies") {
-    // The games feed ran just before this, so its file is current.
+  if (config.category === "movies" || config.category === "tv") {
+    // Game names from the games feed (this run's for movies, the last run's for TV, which runs first).
     let games = new Set();
     try { games = gameKeys(JSON.parse(await readFile(path.join(ROOT, "data", "games.json"), "utf8")).trailers); } catch {}
     for (let i = trailers.length - 1; i >= 0; i--) if (!trailers[i].tmdbId && namedLikeGame(trailers[i], games)) trailers.splice(i, 1);
