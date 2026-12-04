@@ -154,3 +154,11 @@ a.updated:hover { color: var(--text); }
 .landing-points li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
 .landing-points strong { color: var(--text); }
 .landing .feed-head a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+/* Newsletter button in the top bar */
+.btn-subscribe { padding: 7px 16px; font-size: 0.88rem; font-weight: 600; white-space: nowrap; text-decoration: none; }
+/* On phones the button replaces the "Updated…" / "All trailers" text, so the top row stays logo + button. */
+@media (max-width: 640px) {
+  .btn-subscribe { padding: 6px 12px; font-size: 0.84rem; }
+  .top:has(.btn-subscribe) .updated { display: none; }
+}
