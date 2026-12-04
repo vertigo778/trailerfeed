@@ -159,6 +159,11 @@ a.updated:hover { color: var(--text); }
 .btn-subscribe { padding: 7px 16px; font-size: 0.88rem; font-weight: 600; white-space: nowrap; text-decoration: none; }
 /* On phones the button replaces the "Updated…" / "All trailers" text, so the top row stays logo + button. */
 @media (max-width: 640px) {
-  .btn-subscribe { padding: 6px 12px; font-size: 0.84rem; }
+  .btn-subscribe { padding: 6px 12px; font-size: 0.8rem; }
   .top:has(.btn-subscribe) .updated { display: none; }
+  .top:has(.btn-subscribe) .brand img { height: 19px; }
+}
+/* Too narrow for logo and button side by side: the button gets its own full-width row. */
+@media (max-width: 379px) {
+  .btn-subscribe { flex: 1 0 100%; text-align: center; justify-content: center; margin-top: 8px; }
 }
