@@ -182,7 +182,7 @@ const head = ({ depth, title, desc, url, image, ogType = "website", section, ld,
 const tabsNav = (section, up, soon = false) => `<nav class="tabs" aria-label="Trailer type">${SECTIONS.map((s) => `<a href="${up}${s.dir}/" aria-current="${!soon && s === section}">${esc(s.tab)}</a>`).join("")}<a href="${up}${section.key === "games" ? "games" : "movies"}/coming-soon/" aria-current="${soon}">Coming soon</a></nav>`;
 
 // Top-bar button to the newsletter signup page, on every page.
-export const subscribeLink = (up) => `<a class="btn btn-tickets btn-subscribe" href="${up}newsletter/">Subscribe</a>`;
+export const subscribeLink = (up) => `<a class="btn btn-tickets btn-subscribe" href="${up}newsletter/">Subscribe to Newsletter</a>`;
 
 // Newsletter signup (Buttondown), shown above the footer on every generated page.
 export const SUBSCRIBE = `  <section class="subscribe" aria-labelledby="subscribe-title">
