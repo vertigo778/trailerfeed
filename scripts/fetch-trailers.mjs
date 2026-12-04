@@ -46,6 +46,18 @@ export const CONFIG = {
     // Trailer channels
     "IGN", "Rotten Tomatoes Trailers", "KinoCheck.com", "FilmSelect Trailer", "Fandango", "Movieclips Trailers",
   ].join("|")).split("|").map((c) => c.trim().toLowerCase()).filter(Boolean),
+  // Studio channels whose newest uploads are read directly (playlistItems, 1 quota unit each), so a
+  // trailer doesn't depend on ranking in the top-50 search results. IDs are learned from the feed's
+  // own videos (data/channels.json) on top of these. Override with CHANNEL_IDS (ids separated by |).
+  channelIds: (process.env.CHANNEL_IDS || [
+    "UCjmJDM5pRKbUlVIzDYYWb6g", // Warner Bros.
+    "UCq0OueAsdxH6b8nyAspwViw", // Universal Pictures
+    "UCz97F7dMxBNOfGYu3rx8aCw", // Sony Pictures Entertainment
+    "UCF9imwPMSGz4Vq1NiTWCC7g", // Paramount Pictures
+    "UCuPivVjnfNo4mb3Oog_frZg", // A24
+    "UCJ6nMHaJPZvsJ-HmUmj1SeA", // Lionsgate Movies
+    "UC2-BeLxzUBSs0uSrmzWhJuQ", // 20th Century Studios
+  ].join("|")).split("|").map((c) => c.trim()).filter(Boolean),
   // Each search.list call costs 100 quota units (free quota is 10,000/day).
   queries: (process.env.QUERIES || "official trailer|official teaser trailer|movie trailer 2026|final trailer")
     .split("|").map((q) => q.trim()).filter(Boolean),
@@ -111,6 +123,7 @@ const FEEDS = {
     file: "games.json",
     tmdbType: "",
     minViews: Number(process.env.GAMES_MIN_VIEWS || 50000),
+    channelIds: [],
     queries: list(process.env.GAMES_QUERIES, ["official game trailer", "gameplay trailer", "launch trailer game", "reveal trailer game"]),
     channels: list(process.env.GAMES_CHANNELS, [
       "PlayStation", "Xbox", "Nintendo of America", "Ubisoft", "Ubisoft North America", "EA", "Electronic Arts",
@@ -294,6 +307,27 @@ export function searchWindows(now = new Date(), { searchWindowDays = 7, backfill
   return out;
 }
 
+// Newest uploads of the given channels (each channel's "uploads" playlist is "UU" + the id without
+// its "UC"), as search-result-shaped items. One playlistItems call per channel, 1 quota unit.
+export async function channelUploads(channelIds, { apiKey, fetchFn = fetch, after, perChannel = 15 }) {
+  const out = [];
+  for (const id of channelIds) {
+    if (!/^UC[\w-]{20,}$/.test(id)) continue;
+    try {
+      const res = await api(fetchFn, "playlistItems", { key: apiKey, part: "snippet,contentDetails", playlistId: "UU" + id.slice(2), maxResults: perChannel });
+      for (const it of res.items || []) {
+        const published = it.contentDetails?.videoPublishedAt || it.snippet?.publishedAt;
+        if (!it.contentDetails?.videoId || (after && new Date(published) < after)) continue;
+        out.push({ id: { videoId: it.contentDetails.videoId }, snippet: { title: decode(it.snippet?.title || ""), channelTitle: decode(it.snippet?.videoOwnerChannelTitle || "") } });
+      }
+    } catch (e) {
+      if (isQuota(e)) throw e;
+      console.warn(`channel ${id}: ${e.message}`); // a renamed or removed channel shouldn't stop the run
+    }
+  }
+  return out;
+}
+
 const isQuota = (e) => /\((403|429)\).*quota/i.test(e?.message || "");
 
 export async function findTrailers({ apiKey, fetchFn = fetch, now = new Date(), config = CONFIG, refreshIds = [], backfill = "" }) {
@@ -326,6 +360,11 @@ export async function findTrailers({ apiKey, fetchFn = fetch, now = new Date(), 
       }
       // Each window is looked up right away, so running out of quota midway keeps earlier weeks.
       await lookup(ids);
+    }
+    // Studio channels' newest uploads, found without relying on search ranking.
+    if (config.channelIds?.length) {
+      const items = await channelUploads(config.channelIds, { apiKey, fetchFn, after: new Date(now - config.searchWindowDays * 864e5) });
+      await lookup(new Set(items.filter((i) => isTrailer(i.snippet, config)).map((i) => i.id.videoId)));
     }
     // Also re-check trailers already in the feed, to refresh view counts and language.
     await lookup(refreshIds);
