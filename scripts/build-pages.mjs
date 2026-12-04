@@ -181,6 +181,9 @@ const head = ({ depth, title, desc, url, image, ogType = "website", section, ld,
 // The top menu: one link per tab, then Coming soon (games' list from the Games tab, movies' otherwise).
 const tabsNav = (section, up, soon = false) => `<nav class="tabs" aria-label="Trailer type">${SECTIONS.map((s) => `<a href="${up}${s.dir}/" aria-current="${!soon && s === section}">${esc(s.tab)}</a>`).join("")}<a href="${up}${section.key === "games" ? "games" : "movies"}/coming-soon/" aria-current="${soon}">Coming soon</a></nav>`;
 
+// Top-bar button to the newsletter signup page, on every page.
+export const subscribeLink = (up) => `<a class="btn btn-tickets btn-subscribe" href="${up}newsletter/">Subscribe</a>`;
+
 // Newsletter signup (Buttondown), shown above the footer on every generated page.
 export const SUBSCRIBE = `  <section class="subscribe" aria-labelledby="subscribe-title">
     <h2 id="subscribe-title">New movie trailers, the day they drop</h2>
@@ -245,6 +248,7 @@ export function moviePage(m, { siteUrl, now = new Date(), section = SECTIONS[0],
   <header class="top">
     <a class="brand" href="../../"><img src="../../brand/logo.svg" alt="Trailerfeed" width="213" height="25"></a>
     <a class="updated" href="../../?tab=${section.key}">All trailers</a>
+    ${subscribeLink("../../")}
   </header>
   <main>
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../">${esc(section.label)}</a> › <span>${esc(m.name)}</span></nav>
@@ -298,6 +302,7 @@ export function weekPage(section, w, { siteUrl, prev, next }) {
   <header class="top">
     <a class="brand" href="../../../"><img src="../../../brand/logo.svg" alt="Trailerfeed" width="213" height="25"></a>
     ${tabsNav(section, "../../../")}
+    ${subscribeLink("../../../")}
   </header>
   <main>
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">${esc(section.label)}</a> › <span>Week of ${esc(shortDate(w.week))}</span></nav>
@@ -335,6 +340,7 @@ export function comingSoonPage(section, entries, { siteUrl, now = new Date() }) 
   <header class="top">
     <a class="brand" href="../../"><img src="../../brand/logo.svg" alt="Trailerfeed" width="213" height="25"></a>
     ${tabsNav(section, "../../", true)}
+    ${subscribeLink("../../")}
   </header>
   <main>
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../">${esc(section.label)}</a> › <span>Coming soon</span></nav>
@@ -369,6 +375,7 @@ export function hubPage(section, entries, { siteUrl, now = new Date(), weeks = [
   <header class="top">
     <a class="brand" href="../"><img src="../brand/logo.svg" alt="Trailerfeed" width="213" height="25"></a>
     ${tabsNav(section, "../")}
+    ${subscribeLink("../")}
   </header>
   <main>
     <section class="feed">
@@ -421,7 +428,7 @@ export function sitemap(pages, siteUrl, updatedAt, hubs = []) {
   const urls = [
     [`${siteUrl}/`, day],
     ...hubs.map((d) => [`${siteUrl}/${d}/`, day]),
-    ...["about", "privacy", "disclosure"].map((p) => [`${siteUrl}/${p}/`, ""]),
+    ...["about", "privacy", "disclosure", "newsletter"].map((p) => [`${siteUrl}/${p}/`, ""]),
     ...pages.map((p) => [`${siteUrl}/${p.dir || "movies"}/${p.slug}/`, p.lastmod || day]),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
