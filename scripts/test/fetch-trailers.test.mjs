@@ -289,3 +289,29 @@ test("game season trailers stay out of the TV feed", async () => {
   ];
   assert.deepEqual(drop(list, C.tv, "key").map((t) => t.id), ["s"]);
 });
+
+test("studio channel uploads are found even when search misses them", async () => {
+  const CH = "UCJ6nMHaJPZvsJ-HmUmj1SeA";
+  const calls = [];
+  const fetchFn = async (url) => {
+    calls.push(url);
+    if (url.pathname.endsWith("/search")) return { ok: true, json: async () => ({ items: [] }) };
+    if (url.pathname.endsWith("/playlistItems")) {
+      assert.equal(url.searchParams.get("playlistId"), "UU" + CH.slice(2));
+      const item = (id, title, published) => ({
+        snippet: { title, videoOwnerChannelTitle: "Lionsgate Movies" },
+        contentDetails: { videoId: id, videoPublishedAt: published },
+      });
+      return { ok: true, json: async () => ({ items: [
+        item("new", "Visitation (2027) Official Trailer - Olivia Cooke", "2026-11-26T17:00:00Z"),
+        item("clip", "Visitation | Official Clip", "2026-11-26T17:00:00Z"),
+        item("old", "Killing Castro Official Trailer", "2026-10-01T17:00:00Z"),
+      ] }) };
+    }
+    const ids = url.searchParams.get("id").split(",");
+    return { ok: true, json: async () => ({ items: ids.map((id) => v(id, "Visitation (2027) Official Trailer - Olivia Cooke", 4_600_000)) }) };
+  };
+  const out = await findTrailers({ apiKey: "K", fetchFn, now, config: { ...cfg, channelIds: [CH, "not-an-id"] } });
+  assert.deepEqual(out.map((t) => t.id), ["new"]);
+  assert.equal(calls.filter((u) => u.pathname.endsWith("/playlistItems")).length, 1);
+});
