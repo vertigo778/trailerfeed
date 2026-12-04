@@ -421,7 +421,7 @@ export function sitemap(pages, siteUrl, updatedAt, hubs = []) {
   const urls = [
     [`${siteUrl}/`, day],
     ...hubs.map((d) => [`${siteUrl}/${d}/`, day]),
-    ...["about", "privacy", "disclosure"].map((p) => [`${siteUrl}/${p}/`, ""]),
+    ...["about", "privacy", "disclosure", "newsletter"].map((p) => [`${siteUrl}/${p}/`, ""]),
     ...pages.map((p) => [`${siteUrl}/${p.dir || "movies"}/${p.slug}/`, p.lastmod || day]),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>

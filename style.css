@@ -139,3 +139,18 @@ a.updated:hover { color: var(--text); }
 
 /* "Coming soon" in the top menu: a plain link, not a tab */
 @media (max-width: 640px) { .tabs a { padding: 6px 8px; font-size: 0.86rem; white-space: nowrap; } }
+
+/* Newsletter landing page (/newsletter/), where paid ads send people */
+.landing { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+.landing-hero { max-width: 640px; padding: 36px 0 8px; }
+.landing-hero h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 4.5vw, 2.6rem); line-height: 1.12; text-wrap: balance; }
+.landing-lede { margin: 0 0 18px; color: var(--text); opacity: .88; font-size: 1.06rem; line-height: 1.55; }
+.landing-form { max-width: 560px; }
+.landing-form input[type=email], .landing-form button { padding: 13px 18px; font-size: 1rem; }
+.landing-fine { margin: 10px 0 0; color: var(--muted); font-size: 0.85rem; }
+.landing-fine a { color: inherit; }
+.landing-points { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 10px; }
+.landing-points li { padding-left: 18px; position: relative; color: var(--muted); line-height: 1.5; }
+.landing-points li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+.landing-points strong { color: var(--text); }
+.landing .feed-head a { color: var(--accent); text-decoration: none; font-weight: 600; }

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New movie trailers by email · Trailerfeed</title>
+  <meta name="description" content="Get an email whenever new official movie trailers drop. Free, short, no spam, unsubscribe anytime.">
+  <link rel="canonical" href="https://trailerfeed.io/newsletter/">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="theme-color" content="#0e0f13">
+  <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Trailerfeed">
+  <meta property="og:title" content="New movie trailers, the day they drop">
+  <meta property="og:description" content="A short email whenever new official movie trailers come out. Free, no spam.">
+  <meta property="og:url" content="https://trailerfeed.io/newsletter/">
+  <meta property="og:image" content="https://trailerfeed.io/brand/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../analytics.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../"><img src="../brand/logo.svg" alt="Trailerfeed" width="213" height="25"></a>
+    <a class="updated" href="../">All trailers</a>
+  </header>
+  <main class="landing">
+    <section class="landing-hero" aria-labelledby="landing-title">
+      <h1 id="landing-title">New movie trailers, the day they drop</h1>
+      <p class="landing-lede">One short email whenever new official movie trailers come out. No digging through a dozen studio channels, no spoilers, no spam.</p>
+      <form action="https://buttondown.com/api/emails/embed-subscribe/trailerfeed" method="post" target="_blank" class="subscribe-form landing-form">
+        <label class="visually-hidden" for="landing-email">Email address</label>
+        <input type="email" name="email" id="landing-email" placeholder="you@example.com" autocomplete="email" required>
+        <input type="hidden" name="embed" value="1">
+        <button type="submit" class="btn btn-tickets">Get trailer emails</button>
+      </form>
+      <p class="landing-fine">Free. Unsubscribe anytime. We never share your address. <a href="../privacy/">Privacy</a></p>
+      <ul class="landing-points">
+        <li><strong>Official trailers only.</strong> Straight from studios and streamers, no fan edits or reaction videos.</li>
+        <li><strong>Only when there's news.</strong> An email goes out when new movie trailers drop, not on a fixed schedule.</li>
+        <li><strong>Release dates included.</strong> Each trailer comes with when and where you can watch it.</li>
+      </ul>
+    </section>
+    <section class="feed" aria-labelledby="latest-title">
+      <div class="feed-head"><h2 id="latest-title">The latest movie trailers</h2><a href="../movies/">See them all</a></div>
+      <ul class="grid" id="latest"></ul>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="foot-brand"><img src="../brand/mark.svg" alt="" width="26" height="24"><span><strong>Trailerfeed</strong> · New movie, TV and game trailers, every day · <a href="mailto:help@trailerfeed.io">help@trailerfeed.io</a></span></div>
+    <nav class="foot-links" aria-label="Site"><a href="../about/">About</a><a href="../privacy/">Privacy policy</a><a href="../disclosure/">Affiliate disclosure</a></nav>
+    <p>Trailers are embedded from YouTube. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  </footer>
+  <script>
+    // Six newest movie trailers, linking to their pages, to show what the emails contain.
+    fetch("../data/trailers.json").then(function (r) { return r.json(); }).then(function (d) {
+      var list = document.getElementById("latest");
+      (d.trailers || []).slice().sort(function (a, b) { return b.publishedAt < a.publishedAt ? -1 : 1; }).slice(0, 6).forEach(function (t) {
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.className = "card";
+        a.href = "../" + (t.pagePath || "");
+        a.innerHTML = '<div class="thumb"><img loading="lazy" alt=""></div><h3></h3><p></p>';
+        a.querySelector("img").onerror = function (e) { e.target.style.visibility = "hidden"; };
+        a.querySelector("img").src = t.thumbnail || "https://i.ytimg.com/vi/" + t.id + "/hqdefault.jpg";
+        a.querySelector("h3").textContent = t.title;
+        a.querySelector("p").textContent = t.channelTitle;
+        li.appendChild(a); list.appendChild(li);
+      });
+    }).catch(function () { document.querySelector(".feed").hidden = true; });
+  </script>
+</body>
+</html>
