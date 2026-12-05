@@ -49,6 +49,16 @@ Each trailer shows a short plot summary. Without a TMDB key, it comes from the f
 
 Each movie is looked up once and the result is kept, so this uses very few requests.
 
+### 2c. (Optional) Twitch app for direct IGDB game links
+
+Every game listing links to [IGDB](https://www.igdb.com/). Without credentials the link is an IGDB search for the game's name ("Search on IGDB"). With them, `scripts/igdb-lookup.mjs` finds each game's own IGDB page ("View on IGDB"), keeping only exact name matches in `data/igdb.json`, so a game IGDB doesn't know yet still gets a search link rather than a wrong game.
+
+1. Sign in at [dev.twitch.tv/console](https://dev.twitch.tv/console) (turn on two-factor auth if asked) and **Register Your Application**: any name, OAuth Redirect URL `http://localhost`, category **Website Integration**, client type **Confidential**.
+2. Copy the **Client ID**, then **New Secret** and copy the secret.
+3. Add them as repository secrets named `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET`.
+
+Each game is looked up once (unmatched games are retried weekly). IGDB's API is free for non-commercial use; check [its terms](https://api-docs.igdb.com/#about) for a site with affiliate links or ads.
+
 ### 3. Host it: Cloudflare Pages (recommended) or GitHub Pages
 
 The site is plain files with relative paths, so either host works, and both can run at once. Both are free.

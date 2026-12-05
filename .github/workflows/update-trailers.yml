@@ -76,6 +76,12 @@ jobs:
           BACKFILL_WEEKS: ${{ inputs.backfill_weeks }}
         run: node scripts/fetch-trailers.mjs
 
+      - name: Find games' IGDB pages
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }} # optional: without them, game links are IGDB searches
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+        run: node scripts/igdb-lookup.mjs
+
       - name: Build movie pages and sitemap
         env:
           SITE_URL: ${{ vars.SITE_URL }}
