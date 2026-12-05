@@ -60,8 +60,12 @@ h1, h2, .week-head { font-family: var(--display); font-stretch: 112%; letter-spa
 .card.playing .thumb::after { content: "Now playing"; position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.6); font-weight: 700; }
 .card h3 { margin: 10px 0 2px; font-size: 0.98rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .card p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.card-tmdb { display: inline-block; margin-top: 6px; color: var(--muted); font-size: 0.78rem; text-decoration: none; }
+.card-tmdb:hover, .card-tmdb:focus-visible { color: var(--accent); text-decoration: underline; }
 
 .foot { color: var(--muted); font-size: 0.8rem; padding-top: 40px; padding-bottom: 32px; }
+.tmdb-credit { display: inline-block; vertical-align: -1px; margin-right: 4px; }
+.tmdb-credit img, .tmdb-logo { display: block; height: auto; }
 
 @media (max-width: 600px) {
   .player { border-radius: 0; margin: 0 -16px; }
@@ -73,6 +77,8 @@ h1, h2, .week-head { font-family: var(--display); font-stretch: 112%; letter-spa
 .btn:hover { filter: brightness(1.15); }
 .btn-tickets { background: var(--accent); color: #1a1205; }
 .btn-watch { background: #f1f2f4; color: #111; }
+.btn-tmdb { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--surface-2); font-weight: 500; }
+.btn-tmdb:hover { color: var(--text); filter: none; }
 .year { color: var(--muted); font-weight: 500; }
 a.updated { text-decoration: none; }
 a.updated:hover { color: var(--text); }

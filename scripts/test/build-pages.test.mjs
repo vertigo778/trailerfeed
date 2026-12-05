@@ -1,7 +1,7 @@
 // Run with: node --test scripts/test/*.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { slugify, linksFor, groupMovies, moviePage, sitemap, trimDesc, hubPage, rssFeed, SECTIONS, trailerType, weekOf, weekPage, comingSoonPage, factsLine, pageModel } from "../build-pages.mjs";
+import { slugify, linksFor, groupMovies, moviePage, sitemap, trimDesc, hubPage, rssFeed, SECTIONS, trailerType, weekOf, weekPage, comingSoonPage, factsLine, pageModel, tmdbUrl } from "../build-pages.mjs";
 
 const config = {
   tickets: { enabled: true, label: "Get tickets", url: "https://tickets.example/?q={query}", showFromDaysBeforeRelease: 60, showUntilDaysAfterRelease: 75 },
@@ -158,4 +158,21 @@ test("weekly roundup and coming-soon pages", () => {
 test("groupMovies never gives a title a reserved folder name", () => {
   const [m] = groupMovies([{ id: "w", title: "Week - Official Trailer", channelTitle: "A24", publishedAt: "2026-11-24T00:00:00Z" }]);
   assert.equal(m.slug, "week-2");
+});
+
+test("tmdbUrl links the matched title, searches when unmatched, and skips games", () => {
+  assert.equal(tmdbUrl("tmdb:1003596", "Avengers: Doomsday", "movies"), "https://www.themoviedb.org/movie/1003596");
+  assert.equal(tmdbUrl("tmdb:1399", "Game of Thrones", "tv"), "https://www.themoviedb.org/tv/1399");
+  assert.equal(tmdbUrl("key:panic carefully", "Panic Carefully", "movies"), "https://www.themoviedb.org/search/movie?query=Panic%20Carefully");
+  assert.equal(tmdbUrl("tmdb:5", "Some Game", "games"), "");
+});
+
+test("title page has a TMDB link that opens in a new tab", () => {
+  const t = { id: "a1", title: "Dune: Part Three | Official Trailer", channelTitle: "Warner Bros. Pictures", publishedAt: "2026-11-20T10:00:00Z", thumbnail: "x.jpg", tmdbId: 1170608, movieTitle: "Dune: Part Three" };
+  const [m] = groupMovies([t]);
+  const html = moviePage({ ...pageModel(m), config: {} }, { siteUrl: "https://trailerfeed.io", section: SECTIONS[0] });
+  assert.match(html, /<a class="btn btn-tmdb" href="https:\/\/www\.themoviedb\.org\/movie\/1170608" target="_blank" rel="noopener">View on TMDB<\/a>/);
+  const game = moviePage({ ...pageModel(groupMovies([{ ...t, tmdbId: undefined }])[0]), config: {} }, { siteUrl: "https://trailerfeed.io", section: SECTIONS[2] });
+  assert.doesNotMatch(game, /btn-tmdb/);
+  assert.match(game, /class="tmdb-credit"[^>]*><img src="..\/..\/brand\/tmdb-logo.svg" alt="TMDB"/);
 });
