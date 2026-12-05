@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T17:17:37.115Z",
+  "updatedAt": "2026-12-05T19:14:39.308Z",
   "count": 85,
   "trailers": [
     {
@@ -7,8 +7,8 @@
       "title": "The Twin | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-12-04T14:00:00Z",
-      "views": 469015,
-      "likes": 4353,
+      "views": 501789,
+      "likes": 4468,
       "thumbnail": "https://i.ytimg.com/vi/OCdw-QVXUbU/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -26,15 +26,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=The%20Twin"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/249037"
     },
     {
       "id": "pJ6gLdpL8lM",
       "title": "Mark Rober’s Schooled! | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-12-03T17:00:00Z",
-      "views": 257459,
-      "likes": 2169,
+      "views": 268221,
+      "likes": 2200,
       "thumbnail": "https://i.ytimg.com/vi/pJ6gLdpL8lM/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -52,15 +53,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Mark%20Rober's%20SCHOOLED!"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/344580"
     },
     {
       "id": "i6E5zlnnwgM",
       "title": "Power: Origins | Official Teaser 3 | STARZ",
       "channelTitle": "STARZ",
       "publishedAt": "2026-12-02T18:00:03Z",
-      "views": 388078,
-      "likes": 7687,
+      "views": 398377,
+      "likes": 7742,
       "thumbnail": "https://i.ytimg.com/vi/i6E5zlnnwgM/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -72,15 +74,16 @@
       "originalLanguage": "en",
       "movieSlug": "power-origins",
       "pagePath": "tv/power-origins/",
-      "links": []
+      "links": [],
+      "tmdbUrl": "https://www.themoviedb.org/tv/277445"
     },
     {
       "id": "K6QAxqjr_0s",
       "title": "Sunshine Girls | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-12-01T16:00:00Z",
-      "views": 192819,
-      "likes": 1607,
+      "views": 193646,
+      "likes": 1614,
       "thumbnail": "https://i.ytimg.com/vi/K6QAxqjr_0s/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -98,15 +101,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Sunshine%20Girls"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/331822"
     },
     {
       "id": "XR0zx5NUu-I",
       "title": "The Take | Official Teaser | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-12-01T14:00:00Z",
-      "views": 12385127,
-      "likes": 140299,
+      "views": 12509132,
+      "likes": 140688,
       "thumbnail": "https://i.ytimg.com/vi/XR0zx5NUu-I/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -124,15 +128,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=The%20Take"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/17627"
     },
     {
       "id": "1KooqnG5C00",
       "title": "The Studio — Season 2 Official Teaser | Apple TV",
       "channelTitle": "Apple TV",
       "publishedAt": "2026-12-01T13:59:46Z",
-      "views": 1100355,
-      "likes": 12671,
+      "views": 1107798,
+      "likes": 12706,
       "thumbnail": "https://i.ytimg.com/vi/1KooqnG5C00/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -150,7 +155,8 @@
           "label": "Watch on Apple TV",
           "url": "https://tv.apple.com/search?term=The%20Studio"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/247767"
     },
     {
       "id": "SieAJH715I4",
@@ -166,15 +172,16 @@
       "summary": "US Air Date: December 6, 2026 Network: HBO & HBO Max Synopsis: It's time to let the truth come to light.",
       "movieSlug": "the-gilded-age-episode-6",
       "pagePath": "tv/the-gilded-age-episode-6/",
-      "links": []
+      "links": [],
+      "tmdbUrl": "https://www.themoviedb.org/search/tv?query=The%20Gilded%20Age%20Episode%206"
     },
     {
       "id": "3cSNBmJxHhg",
       "title": "The Murder of JonBenét Ramsey | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-11-24T15:00:00Z",
-      "views": 1211061,
-      "likes": 8657,
+      "views": 1213132,
+      "likes": 8664,
       "thumbnail": "https://i.ytimg.com/vi/3cSNBmJxHhg/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -192,14 +199,15 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=The%20Murder%20of%20JonBen%C3%A9t%20Ramsey"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/270596"
     },
     {
       "id": "SG-Cx_2RwF4",
       "title": "Lil Kev | Season 2 Official Trailer | Paramount+",
       "channelTitle": "Paramount Plus",
       "publishedAt": "2026-11-23T16:12:05Z",
-      "views": 153447,
+      "views": 153457,
       "likes": 2036,
       "thumbnail": "https://i.ytimg.com/vi/SG-Cx_2RwF4/maxresdefault.jpg",
       "audioLanguage": "en-US",
@@ -218,15 +226,16 @@
           "label": "Where to watch",
           "url": "https://www.justwatch.com/us/search?q=Lil%20Kev"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/283141"
     },
     {
       "id": "sDMNuKvCXOc",
       "title": "TIMBERLAKE — Official Trailer | Apple TV",
       "channelTitle": "Apple TV",
       "publishedAt": "2026-11-23T13:59:58Z",
-      "views": 4309418,
-      "likes": 5504,
+      "views": 4310845,
+      "likes": 5510,
       "thumbnail": "https://i.ytimg.com/vi/sDMNuKvCXOc/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -244,15 +253,16 @@
           "label": "Watch on Apple TV",
           "url": "https://tv.apple.com/search?term=Timberlake"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/343253"
     },
     {
       "id": "xVjpzd-fsJU",
       "title": "The Trust | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-11-23T08:00:00Z",
-      "views": 998739,
-      "likes": 9003,
+      "views": 1001330,
+      "likes": 9016,
       "thumbnail": "https://i.ytimg.com/vi/xVjpzd-fsJU/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -270,15 +280,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=The%20Trust"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/241168"
     },
     {
       "id": "B1cLo1po_8M",
       "title": "Presumed Innocent — Season 2 Official Teaser | Apple TV",
       "channelTitle": "Apple TV",
       "publishedAt": "2026-11-20T13:59:55Z",
-      "views": 963513,
-      "likes": 5255,
+      "views": 964498,
+      "likes": 5258,
       "thumbnail": "https://i.ytimg.com/vi/B1cLo1po_8M/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -296,15 +307,16 @@
           "label": "Watch on Apple TV",
           "url": "https://tv.apple.com/search?term=Presumed%20Innocent"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/156933"
     },
     {
       "id": "8OomIu5JJwQ",
       "title": "Invincible Season 5 - Official Teaser | Prime Video",
       "channelTitle": "Prime Video",
       "publishedAt": "2026-11-19T17:00:01Z",
-      "views": 10381825,
-      "likes": 299909,
+      "views": 10387510,
+      "likes": 299947,
       "thumbnail": "https://i.ytimg.com/vi/8OomIu5JJwQ/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -322,30 +334,32 @@
           "label": "Watch on Prime Video",
           "url": "https://www.amazon.com/s?k=INVINCIBLE&i=instant-video"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/95557"
     },
     {
       "id": "NLbrYUlMdhc",
       "title": "Mayfair Witches: Salem Coven | Official Trailer ft. Alexandra Daddario | December 30 on AMC & AMC+",
       "channelTitle": "amc+",
       "publishedAt": "2026-11-19T16:00:42Z",
-      "views": 5670890,
-      "likes": 1900,
+      "views": 5671473,
+      "likes": 1908,
       "thumbnail": "https://i.ytimg.com/vi/NLbrYUlMdhc/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
       "descriptionSummary": "",
       "movieSlug": "mayfair-witches-salem-coven",
       "pagePath": "tv/mayfair-witches-salem-coven/",
-      "links": []
+      "links": [],
+      "tmdbUrl": "https://www.themoviedb.org/search/tv?query=Mayfair%20Witches%3A%20Salem%20Coven"
     },
     {
       "id": "kufMgxRyA9k",
       "title": "Living The Dream | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-11-19T13:00:00Z",
-      "views": 568035,
-      "likes": 12189,
+      "views": 568663,
+      "likes": 12196,
       "thumbnail": "https://i.ytimg.com/vi/kufMgxRyA9k/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -363,15 +377,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Living%20the%20Dream"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/73131"
     },
     {
       "id": "wAFHBHXUzWE",
       "title": "Frisco King | Official Trailer | Paramount+",
       "channelTitle": "Paramount Plus",
       "publishedAt": "2026-11-18T16:00:04Z",
-      "views": 11902630,
-      "likes": 13460,
+      "views": 11905012,
+      "likes": 13474,
       "thumbnail": "https://i.ytimg.com/vi/wAFHBHXUzWE/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -383,14 +398,15 @@
       "originalLanguage": "en",
       "movieSlug": "frisco-king",
       "pagePath": "tv/frisco-king/",
-      "links": []
+      "links": [],
+      "tmdbUrl": "https://www.themoviedb.org/tv/296244"
     },
     {
       "id": "WR-wo2hHMig",
       "title": "Raising The Cannons | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-11-17T17:00:00Z",
-      "views": 316938,
+      "views": 317238,
       "likes": 2240,
       "thumbnail": "https://i.ytimg.com/vi/WR-wo2hHMig/maxresdefault.jpg",
       "audioLanguage": "en-US",
@@ -409,15 +425,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Raising%20the%20Cannons"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/342511"
     },
     {
       "id": "KInfw7kCPkc",
       "title": "3 Body Problem: Season 2 | Official Teaser | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-11-17T15:00:00Z",
-      "views": 1544555,
-      "likes": 29392,
+      "views": 1545178,
+      "likes": 29401,
       "thumbnail": "https://i.ytimg.com/vi/KInfw7kCPkc/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -435,7 +452,8 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=3%20Body%20Problem"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/108545"
     },
     {
       "id": "xjCzJV580xE",
@@ -461,15 +479,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=My%20Next%20Guest%20Needs%20No%20Introduction%20with%20David%20Letterman"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/76178"
     },
     {
       "id": "QL-Z4fYqEYc",
       "title": "Garfield | Official Trailer | Paramount+",
       "channelTitle": "Paramount Plus",
       "publishedAt": "2026-11-16T17:00:01Z",
-      "views": 368791,
-      "likes": 14746,
+      "views": 369166,
+      "likes": 14750,
       "thumbnail": "https://i.ytimg.com/vi/QL-Z4fYqEYc/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -481,15 +500,16 @@
       "originalLanguage": "en",
       "movieSlug": "garfield",
       "pagePath": "tv/garfield/",
-      "links": []
+      "links": [],
+      "tmdbUrl": "https://www.themoviedb.org/tv/255834"
     },
     {
       "id": "7eqt8zY3D0Y",
       "title": "World War II: Behind Enemy Lines | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-11-11T16:30:00Z",
-      "views": 2864812,
-      "likes": 13984,
+      "views": 2866216,
+      "likes": 13985,
       "thumbnail": "https://i.ytimg.com/vi/7eqt8zY3D0Y/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -507,14 +527,15 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=World%20War%20II%3A%20Behind%20Enemy%20Lines"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/343798"
     },
     {
       "id": "4PUKxO4fwSc",
       "title": "The Circle | Official Trailer | Hulu",
       "channelTitle": "Hulu",
       "publishedAt": "2026-11-10T17:59:51Z",
-      "views": 11220086,
+      "views": 11220269,
       "likes": 265,
       "thumbnail": "https://i.ytimg.com/vi/4PUKxO4fwSc/maxresdefault.jpg",
       "audioLanguage": "en",
@@ -533,15 +554,16 @@
           "label": "Watch on Hulu",
           "url": "https://www.hulu.com/search?q=The%20Circle"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/97083"
     },
     {
       "id": "1d4x_eSdqNc",
       "title": "Blade Runner 2099 - Final Trailer | Prime Video",
       "channelTitle": "Prime Video",
       "publishedAt": "2026-11-09T17:03:37Z",
-      "views": 9097502,
-      "likes": 10205,
+      "views": 9100113,
+      "likes": 10210,
       "thumbnail": "https://i.ytimg.com/vi/1d4x_eSdqNc/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -559,15 +581,16 @@
           "label": "Watch on Prime Video",
           "url": "https://www.amazon.com/s?k=Blade%20Runner%202099&i=instant-video"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/171802"
     },
     {
       "id": "ylYSnvZEH0Y",
       "title": "Salish's 12 Games of Christmas | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-11-07T15:30:10Z",
-      "views": 2464595,
-      "likes": 28378,
+      "views": 2469934,
+      "likes": 28392,
       "thumbnail": "https://i.ytimg.com/vi/ylYSnvZEH0Y/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -585,7 +608,8 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Salish's%2012%20Games%20of%20Christmas"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/341600"
     },
     {
       "id": "sfk6DsN7bh0",
@@ -601,14 +625,15 @@
       "summary": "US Air Date: November 10, 2026 Network: Disney+ Synopsis: One Vision. One moment. One final surprise.",
       "movieSlug": "visionquest-episode-8-finale",
       "pagePath": "tv/visionquest-episode-8-finale/",
-      "links": []
+      "links": [],
+      "tmdbUrl": "https://www.themoviedb.org/search/tv?query=VisionQuest%20Episode%208%20Finale"
     },
     {
       "id": "9ZiePpwIlAE",
       "title": "Bad Monkey — Season 2 Official Trailer | Apple TV",
       "channelTitle": "Apple TV",
       "publishedAt": "2026-11-05T16:59:54Z",
-      "views": 2466675,
+      "views": 2467180,
       "likes": 3866,
       "thumbnail": "https://i.ytimg.com/vi/9ZiePpwIlAE/maxresdefault.jpg",
       "audioLanguage": "en",
@@ -627,15 +652,16 @@
           "label": "Watch on Apple TV",
           "url": "https://tv.apple.com/search?term=Bad%20Monkey"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/130853"
     },
     {
       "id": "zDFHivyECDU",
       "title": "Yellowjackets | Season 4 Official Trailer | Paramount+",
       "channelTitle": "Paramount Plus",
       "publishedAt": "2026-11-05T16:00:07Z",
-      "views": 564749,
-      "likes": 8915,
+      "views": 565162,
+      "likes": 8919,
       "thumbnail": "https://i.ytimg.com/vi/zDFHivyECDU/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -653,15 +679,16 @@
           "label": "Where to watch",
           "url": "https://www.justwatch.com/us/search?q=Yellowjackets"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/117488"
     },
     {
       "id": "2UUB54kGsKM",
       "title": "Unaccustomed Earth | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-11-05T16:00:00Z",
-      "views": 651021,
-      "likes": 5695,
+      "views": 651554,
+      "likes": 5699,
       "thumbnail": "https://i.ytimg.com/vi/2UUB54kGsKM/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -679,15 +706,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Unaccustomed%20Earth"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/289729"
     },
     {
       "id": "46AEtqYlMlc",
       "title": "Criminal - Official Teaser | Prime Video",
       "channelTitle": "Prime Video",
       "publishedAt": "2026-11-05T15:00:12Z",
-      "views": 2444309,
-      "likes": 18493,
+      "views": 2447691,
+      "likes": 18507,
       "thumbnail": "https://i.ytimg.com/vi/46AEtqYlMlc/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -705,15 +733,16 @@
           "label": "Watch on Prime Video",
           "url": "https://www.amazon.com/s?k=Criminal&i=instant-video"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/243214"
     },
     {
       "id": "oMeVvhr7GZw",
       "title": "Trinity | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-11-04T14:00:01Z",
-      "views": 1150459,
-      "likes": 7136,
+      "views": 1158216,
+      "likes": 7158,
       "thumbnail": "https://i.ytimg.com/vi/oMeVvhr7GZw/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -731,15 +760,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Trinity"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/294607"
     },
     {
       "id": "DGKHIliKyOY",
       "title": "P-Valley | Season 3 Official Trailer | STARZ",
       "channelTitle": "STARZ",
       "publishedAt": "2026-10-29T17:00:02Z",
-      "views": 6819010,
-      "likes": 2021,
+      "views": 6819622,
+      "likes": 2023,
       "thumbnail": "https://i.ytimg.com/vi/DGKHIliKyOY/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -757,14 +787,15 @@
           "label": "Where to watch",
           "url": "https://www.justwatch.com/us/search?q=P-Valley"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/87017"
     },
     {
       "id": "GvRdyKpcApQ",
       "title": "It Gets Worse | Official Trailer | Paramount+",
       "channelTitle": "Paramount Plus",
       "publishedAt": "2026-10-29T15:00:18Z",
-      "views": 73579,
+      "views": 73649,
       "likes": 421,
       "thumbnail": "https://i.ytimg.com/vi/GvRdyKpcApQ/maxresdefault.jpg",
       "audioLanguage": "en-US",
@@ -783,14 +814,15 @@
           "label": "Where to watch",
           "url": "https://www.justwatch.com/us/search?q=It%20Gets%20Worse"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/334470"
     },
     {
       "id": "MAV4nDKZetY",
       "title": "Cunk on Cinema | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-10-29T14:30:00Z",
-      "views": 1786243,
+      "views": 1786478,
       "likes": 32973,
       "thumbnail": "https://i.ytimg.com/vi/MAV4nDKZetY/maxresdefault.jpg",
       "audioLanguage": "en-US",
@@ -809,15 +841,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Cunk%20on%20Cinema"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/335981"
     },
     {
       "id": "KuRYRhP6kag",
       "title": "Pride and Prejudice | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-10-28T15:00:02Z",
-      "views": 3204605,
-      "likes": 25633,
+      "views": 3211180,
+      "likes": 25652,
       "thumbnail": "https://i.ytimg.com/vi/KuRYRhP6kag/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -835,15 +868,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Pride%20and%20Prejudice"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/1457"
     },
     {
       "id": "ir2zni8_tP4",
       "title": "DIG | Official Trailer | Peacock Original",
       "channelTitle": "Peacock",
       "publishedAt": "2026-10-27T16:59:55Z",
-      "views": 15880179,
-      "likes": 10569,
+      "views": 15881189,
+      "likes": 10572,
       "thumbnail": "https://i.ytimg.com/vi/ir2zni8_tP4/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -861,15 +895,16 @@
           "label": "Watch on Peacock",
           "url": "https://www.peacocktv.com/search?q=DIG"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/290826"
     },
     {
       "id": "nST9h0NpOYc",
       "title": "Taken: Natalee Holloway | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-10-21T15:00:00Z",
-      "views": 810801,
-      "likes": 4969,
+      "views": 810810,
+      "likes": 4970,
       "thumbnail": "https://i.ytimg.com/vi/nST9h0NpOYc/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -887,14 +922,15 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Taken%3A%20Natalee%20Holloway"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/338684"
     },
     {
       "id": "0JLdH0cPdnc",
       "title": "The Secret Lives of Mormon Wives: Orange County | Official Trailer | Hulu",
       "channelTitle": "Hulu",
       "publishedAt": "2026-10-20T14:59:55Z",
-      "views": 8229411,
+      "views": 8229455,
       "likes": 838,
       "thumbnail": "https://i.ytimg.com/vi/0JLdH0cPdnc/maxresdefault.jpg",
       "audioLanguage": "en",
@@ -913,14 +949,15 @@
           "label": "Watch on Hulu",
           "url": "https://www.hulu.com/search?q=The%20Secret%20Lives%20of%20Mormon%20Wives%3A%20Orange%20County"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/320507"
     },
     {
       "id": "Vhwp06fwk6k",
       "title": "The Hunting Wives: Season 2 | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-10-20T14:00:00Z",
-      "views": 725851,
+      "views": 726467,
       "likes": 5272,
       "thumbnail": "https://i.ytimg.com/vi/Vhwp06fwk6k/maxresdefault.jpg",
       "audioLanguage": "en-US",
@@ -939,7 +976,8 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=The%20Hunting%20Wives"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/244447"
     },
     {
       "id": "RHYQYYm5jLM",
@@ -959,14 +997,15 @@
       "originalLanguage": "en",
       "movieSlug": "frisco-king",
       "pagePath": "tv/frisco-king/",
-      "links": []
+      "links": [],
+      "tmdbUrl": "https://www.themoviedb.org/tv/296244"
     },
     {
       "id": "e5ExUsk6-OE",
       "title": "The Fall of El Mayo | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-10-15T15:00:00Z",
-      "views": 1142536,
+      "views": 1142559,
       "likes": 7115,
       "thumbnail": "https://i.ytimg.com/vi/e5ExUsk6-OE/maxresdefault.jpg",
       "audioLanguage": "en-US",
@@ -985,15 +1024,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=The%20Fall%20of%20El%20Mayo"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/338689"
     },
     {
       "id": "urV5GzXcXsQ",
       "title": "Cyberpunk: Edgerunners 2 | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-10-14T19:05:03Z",
-      "views": 4089724,
-      "likes": 78599,
+      "views": 4090197,
+      "likes": 78601,
       "thumbnail": "https://i.ytimg.com/vi/urV5GzXcXsQ/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -1011,7 +1051,8 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Cyberpunk%3A%20Edgerunners%202"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/342045"
     },
     {
       "id": "nAl3qxAHcT0",
@@ -1037,15 +1078,16 @@
           "label": "Watch on Hulu",
           "url": "https://www.hulu.com/search?q=The%20Mob"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/334887"
     },
     {
       "id": "RnRf-r-RdA4",
       "title": "The Greatest - Official Trailer | Prime Video",
       "channelTitle": "Prime Video",
       "publishedAt": "2026-10-14T15:04:23Z",
-      "views": 9588531,
-      "likes": 10897,
+      "views": 9588823,
+      "likes": 10898,
       "thumbnail": "https://i.ytimg.com/vi/RnRf-r-RdA4/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -1063,15 +1105,16 @@
           "label": "Watch on Prime Video",
           "url": "https://www.amazon.com/s?k=The%20Greatest&i=instant-video"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/258989"
     },
     {
       "id": "MqRa6X31lUk",
       "title": "The Gilded Age Season 4 | Official Trailer | HBO Max",
       "channelTitle": "HBO Max",
       "publishedAt": "2026-10-13T16:01:04Z",
-      "views": 43416252,
-      "likes": 7471,
+      "views": 43416483,
+      "likes": 7472,
       "thumbnail": "https://i.ytimg.com/vi/MqRa6X31lUk/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -1089,15 +1132,16 @@
           "label": "Watch on HBO Max",
           "url": "https://play.hbomax.com/search?q=The%20Gilded%20Age"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/81723"
     },
     {
       "id": "_xnU6YVrCpA",
       "title": "The Land | Official Trailer | Hulu",
       "channelTitle": "Hulu",
       "publishedAt": "2026-10-13T15:00:20Z",
-      "views": 7866050,
-      "likes": 4156,
+      "views": 7866397,
+      "likes": 4157,
       "thumbnail": "https://i.ytimg.com/vi/_xnU6YVrCpA/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -1115,15 +1159,16 @@
           "label": "Watch on Hulu",
           "url": "https://www.hulu.com/search?q=The%20Land"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/274395"
     },
     {
       "id": "SO4CU9P8--8",
       "title": "Minimum Wage | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-10-13T15:00:00Z",
-      "views": 2251225,
-      "likes": 34266,
+      "views": 2251526,
+      "likes": 34267,
       "thumbnail": "https://i.ytimg.com/vi/SO4CU9P8--8/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -1141,15 +1186,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Minimum%20Wage"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/321221"
     },
     {
       "id": "pWdt8WMCqnc",
       "title": "12 12 12 — Official Trailer | Apple TV",
       "channelTitle": "Apple TV",
       "publishedAt": "2026-10-13T13:59:52Z",
-      "views": 4504834,
-      "likes": 15721,
+      "views": 4506600,
+      "likes": 15725,
       "thumbnail": "https://i.ytimg.com/vi/pWdt8WMCqnc/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -1167,15 +1213,16 @@
           "label": "Watch on Apple TV",
           "url": "https://tv.apple.com/search?term=12%2012%2012"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/254630"
     },
     {
       "id": "wl7uj7n7DoY",
       "title": "The Body | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-10-12T15:00:04Z",
-      "views": 2405459,
-      "likes": 20285,
+      "views": 2411121,
+      "likes": 20310,
       "thumbnail": "https://i.ytimg.com/vi/wl7uj7n7DoY/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -1193,15 +1240,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=The%20Body"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/291507"
     },
     {
       "id": "nT8Mdw5nKd0",
       "title": "Bloodaxe - Teaser Trailer | Prime Video",
       "channelTitle": "Prime Video",
       "publishedAt": "2026-10-09T18:15:22Z",
-      "views": 2348139,
-      "likes": 21643,
+      "views": 2351997,
+      "likes": 21651,
       "thumbnail": "https://i.ytimg.com/vi/nT8Mdw5nKd0/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -1219,15 +1267,16 @@
           "label": "Watch on Prime Video",
           "url": "https://www.amazon.com/s?k=Bloodaxe&i=instant-video"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/285887"
     },
     {
       "id": "9aGeKSSyuhk",
       "title": "The Altruists | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-10-08T14:00:06Z",
-      "views": 700165,
-      "likes": 4506,
+      "views": 700640,
+      "likes": 4507,
       "thumbnail": "https://i.ytimg.com/vi/9aGeKSSyuhk/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -1245,14 +1294,15 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=The%20Altruists"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/308007"
     },
     {
       "id": "m6ArXts5JPk",
       "title": "Stick — Season 2 Official Trailer | Apple TV",
       "channelTitle": "Apple TV",
       "publishedAt": "2026-10-08T14:00:00Z",
-      "views": 3993007,
+      "views": 3993132,
       "likes": 3008,
       "thumbnail": "https://i.ytimg.com/vi/m6ArXts5JPk/maxresdefault.jpg",
       "audioLanguage": "en",
@@ -1271,14 +1321,15 @@
           "label": "Watch on Apple TV",
           "url": "https://tv.apple.com/search?term=Stick"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/248830"
     },
     {
       "id": "4jaAI0O1z9g",
       "title": "All's Fair Season 2 | Official Trailer | Hulu",
       "channelTitle": "Hulu",
       "publishedAt": "2026-10-07T15:59:53Z",
-      "views": 12768653,
+      "views": 12768880,
       "likes": 3872,
       "thumbnail": "https://i.ytimg.com/vi/4jaAI0O1z9g/maxresdefault.jpg",
       "audioLanguage": "en",
@@ -1297,15 +1348,16 @@
           "label": "Watch on Hulu",
           "url": "https://www.hulu.com/search?q=All's%20Fair"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/258742"
     },
     {
       "id": "TEVgV_pdavU",
       "title": "The Good Daughter | Official Trailer | Peacock Original",
       "channelTitle": "Peacock",
       "publishedAt": "2026-10-06T16:00:28Z",
-      "views": 6934990,
-      "likes": 2153,
+      "views": 6935473,
+      "likes": 2154,
       "thumbnail": "https://i.ytimg.com/vi/TEVgV_pdavU/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -1323,14 +1375,15 @@
           "label": "Watch on Peacock",
           "url": "https://www.peacocktv.com/search?q=The%20Good%20Daughter"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/249565"
     },
     {
       "id": "ziIz59enN1c",
       "title": "Heartland | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-10-06T13:00:00Z",
-      "views": 1373140,
+      "views": 1373637,
       "likes": 4383,
       "thumbnail": "https://i.ytimg.com/vi/ziIz59enN1c/maxresdefault.jpg",
       "audioLanguage": "en-US",
@@ -1349,15 +1402,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Heartland"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/14929"
     },
     {
       "id": "uCAZET6TZ60",
       "title": "Awkwafina: The Unlikely Cook — Official Trailer | Apple TV",
       "channelTitle": "Apple TV",
       "publishedAt": "2026-10-01T16:02:00Z",
-      "views": 1129633,
-      "likes": 11420,
+      "views": 1129755,
+      "likes": 11419,
       "thumbnail": "https://i.ytimg.com/vi/uCAZET6TZ60/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -1375,30 +1429,32 @@
           "label": "Watch on Apple TV",
           "url": "https://tv.apple.com/search?term=Awkwafina%3A%20The%20Unlikely%20Cook"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/306179"
     },
     {
       "id": "sXKnmgmbkoE",
       "title": "Marvel Television’s VisionQuest | Official Trailer",
       "channelTitle": "Marvel Entertainment",
       "publishedAt": "2026-10-01T16:00:21Z",
-      "views": 24572605,
-      "likes": 266707,
+      "views": 24574005,
+      "likes": 266705,
       "thumbnail": "https://i.ytimg.com/vi/sXKnmgmbkoE/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
       "descriptionSummary": "",
       "movieSlug": "marvel-television-s-visionquest",
       "pagePath": "tv/marvel-television-s-visionquest/",
-      "links": []
+      "links": [],
+      "tmdbUrl": "https://www.themoviedb.org/search/tv?query=Marvel%20Television%E2%80%99s%20VisionQuest"
     },
     {
       "id": "nTOf1FIsBcs",
       "title": "Dexter: Resurrection | Season 2 Official Trailer | Paramount+",
       "channelTitle": "Paramount Plus",
       "publishedAt": "2026-10-01T15:00:03Z",
-      "views": 14489886,
-      "likes": 65256,
+      "views": 14490844,
+      "likes": 65260,
       "thumbnail": "https://i.ytimg.com/vi/nTOf1FIsBcs/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -1416,14 +1472,15 @@
           "label": "Where to watch",
           "url": "https://www.justwatch.com/us/search?q=Dexter%3A%20Resurrection"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/259909"
     },
     {
       "id": "CGd9GTmE3Hc",
       "title": "The Lowdown | Season 2 Official Trailer | FX",
       "channelTitle": "FX Networks",
       "publishedAt": "2026-09-30T14:29:48Z",
-      "views": 4347849,
+      "views": 4347920,
       "likes": 1414,
       "thumbnail": "https://i.ytimg.com/vi/CGd9GTmE3Hc/maxresdefault.jpg",
       "audioLanguage": "en",
@@ -1442,7 +1499,8 @@
           "label": "Where to watch",
           "url": "https://www.justwatch.com/us/search?q=The%20Lowdown"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/273247"
     },
     {
       "id": "8hVLhaK619k",
@@ -1468,14 +1526,15 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Collision%20Course"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/70803"
     },
     {
       "id": "W7vdQWnaZts",
       "title": "Small Prophets — Official Trailer | Apple TV",
       "channelTitle": "Apple TV",
       "publishedAt": "2026-09-30T12:59:51Z",
-      "views": 655572,
+      "views": 655653,
       "likes": 3959,
       "thumbnail": "https://i.ytimg.com/vi/W7vdQWnaZts/maxresdefault.jpg",
       "audioLanguage": "en",
@@ -1494,14 +1553,15 @@
           "label": "Watch on Apple TV",
           "url": "https://tv.apple.com/search?term=Small%20Prophets"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/312693"
     },
     {
       "id": "y-68gT7y_sc",
       "title": "Phony | Official Trailer | Hulu",
       "channelTitle": "Hulu",
       "publishedAt": "2026-09-29T15:59:51Z",
-      "views": 13079035,
+      "views": 13079545,
       "likes": 19854,
       "thumbnail": "https://i.ytimg.com/vi/y-68gT7y_sc/maxresdefault.jpg",
       "audioLanguage": "en",
@@ -1520,15 +1580,16 @@
           "label": "Watch on Hulu",
           "url": "https://www.hulu.com/search?q=Phony"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/275139"
     },
     {
       "id": "AaEy1f2Dgys",
       "title": "Nocturne — Official Trailer | Apple TV",
       "channelTitle": "Apple TV",
       "publishedAt": "2026-09-29T12:59:57Z",
-      "views": 8357363,
-      "likes": 30961,
+      "views": 8359592,
+      "likes": 30963,
       "thumbnail": "https://i.ytimg.com/vi/AaEy1f2Dgys/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -1546,7 +1607,8 @@
           "label": "Watch on Apple TV",
           "url": "https://tv.apple.com/search?term=Nocturne"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/292741"
     },
     {
       "id": "_iM1AOFxoDI",
@@ -1572,14 +1634,15 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=The%20One%20About%20Matthew%20Perry"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/333533"
     },
     {
       "id": "Qq8yAg8urfY",
       "title": "Tulsa King | Season 4 Official Trailer | Paramount+",
       "channelTitle": "Paramount Plus",
       "publishedAt": "2026-09-28T19:59:24Z",
-      "views": 7581626,
+      "views": 7582103,
       "likes": 8265,
       "thumbnail": "https://i.ytimg.com/vi/Qq8yAg8urfY/maxresdefault.jpg",
       "audioLanguage": "en-US",
@@ -1598,30 +1661,32 @@
           "label": "Where to watch",
           "url": "https://www.justwatch.com/us/search?q=Tulsa%20King"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/153312"
     },
     {
       "id": "NZgbgXAlK_Q",
       "title": "Official Trailer Feat. Carrie-Anne Moss and Noah Reid | YAGA | Premieres October 23 | AMC+",
       "channelTitle": "amc+",
       "publishedAt": "2026-09-25T14:03:52Z",
-      "views": 7275497,
-      "likes": 4537,
+      "views": 7275693,
+      "likes": 4538,
       "thumbnail": "https://i.ytimg.com/vi/NZgbgXAlK_Q/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
       "descriptionSummary": "",
       "movieSlug": "feat-carrie-anne-moss-and-noah-reid",
       "pagePath": "tv/feat-carrie-anne-moss-and-noah-reid/",
-      "links": []
+      "links": [],
+      "tmdbUrl": "https://www.themoviedb.org/search/tv?query=Feat.%20Carrie-Anne%20Moss%20and%20Noah%20Reid"
     },
     {
       "id": "MOU2thjq6Z0",
       "title": "Black Doves: Season 2 | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-09-24T15:45:00Z",
-      "views": 1982738,
-      "likes": 11546,
+      "views": 1983071,
+      "likes": 11547,
       "thumbnail": "https://i.ytimg.com/vi/MOU2thjq6Z0/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -1639,15 +1704,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Black%20Doves"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/225385"
     },
     {
       "id": "XETbiJM2LZ0",
       "title": "Nobody Wants This | Season 3 Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-09-24T14:00:02Z",
-      "views": 2085516,
-      "likes": 12240,
+      "views": 2085720,
+      "likes": 12241,
       "thumbnail": "https://i.ytimg.com/vi/XETbiJM2LZ0/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -1665,14 +1731,15 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Nobody%20Wants%20This"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/250923"
     },
     {
       "id": "R9caLB5MnKk",
       "title": "The Kardashians | Season 8 | Official Trailer",
       "channelTitle": "Hulu",
       "publishedAt": "2026-09-17T15:14:47Z",
-      "views": 9502236,
+      "views": 9502491,
       "likes": 5645,
       "thumbnail": "https://i.ytimg.com/vi/R9caLB5MnKk/hqdefault.jpg",
       "audioLanguage": "en",
@@ -1691,14 +1758,15 @@
           "label": "Watch on Hulu",
           "url": "https://www.hulu.com/search?q=The%20Kardashians"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/154521"
     },
     {
       "id": "ZybkHGaoPvQ",
       "title": "WAR | Official Trailer | HBO Max",
       "channelTitle": "HBO Max",
       "publishedAt": "2026-09-17T15:00:22Z",
-      "views": 117888824,
+      "views": 117889009,
       "likes": 14345,
       "thumbnail": "https://i.ytimg.com/vi/ZybkHGaoPvQ/maxresdefault.jpg",
       "audioLanguage": "en",
@@ -1717,15 +1785,16 @@
           "label": "Watch on HBO Max",
           "url": "https://play.hbomax.com/search?q=WAR"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/298852"
     },
     {
       "id": "o1S5LsYhfEg",
       "title": "TYSON | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-09-17T14:00:00Z",
-      "views": 3925372,
-      "likes": 34520,
+      "views": 3925543,
+      "likes": 34521,
       "thumbnail": "https://i.ytimg.com/vi/o1S5LsYhfEg/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -1743,14 +1812,15 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=TYSON"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/335536"
     },
     {
       "id": "sGmhziz9MoE",
       "title": "The Terminal List Season 2 - Official Trailer | Prime Video",
       "channelTitle": "Prime Video",
       "publishedAt": "2026-09-17T12:59:58Z",
-      "views": 12054830,
+      "views": 12055108,
       "likes": 14592,
       "thumbnail": "https://i.ytimg.com/vi/sGmhziz9MoE/maxresdefault.jpg",
       "audioLanguage": "en",
@@ -1769,7 +1839,8 @@
           "label": "Watch on Prime Video",
           "url": "https://www.amazon.com/s?k=The%20Terminal%20List&i=instant-video"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/120911"
     },
     {
       "id": "uteOTMS9CAY",
@@ -1795,7 +1866,8 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Haunted%20Hotel"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/255752"
     },
     {
       "id": "u5qW1gMMSVI",
@@ -1821,14 +1893,15 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Sacrifice"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/137948"
     },
     {
       "id": "for_t1ySDvk",
       "title": "The Diplomat: Season 4 | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-09-15T14:00:02Z",
-      "views": 2199345,
+      "views": 2199474,
       "likes": 12048,
       "thumbnail": "https://i.ytimg.com/vi/for_t1ySDvk/maxresdefault.jpg",
       "audioLanguage": "en-US",
@@ -1847,15 +1920,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=The%20Diplomat"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/203857"
     },
     {
       "id": "IXQP43JjY4Q",
       "title": "Hollywood Arts | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-09-15T13:00:00Z",
-      "views": 1338959,
-      "likes": 15812,
+      "views": 1339091,
+      "likes": 15813,
       "thumbnail": "https://i.ytimg.com/vi/IXQP43JjY4Q/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -1873,15 +1947,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Hollywood%20Arts"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/286183"
     },
     {
       "id": "mlBfQJ8oxB0",
       "title": "Animals | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-09-15T12:00:01Z",
-      "views": 5042402,
-      "likes": 19197,
+      "views": 5043087,
+      "likes": 19196,
       "thumbnail": "https://i.ytimg.com/vi/mlBfQJ8oxB0/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -1899,15 +1974,16 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Animals."
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65228"
     },
     {
       "id": "Rs49eRHFD9c",
       "title": "Crystal Lake | Official Trailer | Peacock Original",
       "channelTitle": "Peacock",
       "publishedAt": "2026-09-13T15:30:10Z",
-      "views": 22236706,
-      "likes": 62418,
+      "views": 22237155,
+      "likes": 62419,
       "thumbnail": "https://i.ytimg.com/vi/Rs49eRHFD9c/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -1925,15 +2001,16 @@
           "label": "Watch on Peacock",
           "url": "https://www.peacocktv.com/search?q=Crystal%20Lake"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/213562"
     },
     {
       "id": "gQf4Vya5PbI",
       "title": "American Horror Story: 13 | Official Trailer | FX",
       "channelTitle": "FX Networks",
       "publishedAt": "2026-09-10T14:00:17Z",
-      "views": 18282480,
-      "likes": 26116,
+      "views": 18282737,
+      "likes": 26115,
       "thumbnail": "https://i.ytimg.com/vi/gQf4Vya5PbI/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -1951,15 +2028,16 @@
           "label": "Where to watch",
           "url": "https://www.justwatch.com/us/search?q=American%20Horror%20Story"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/1413"
     },
     {
       "id": "U57CNxSgoss",
       "title": "BELOW | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-09-10T14:00:00Z",
-      "views": 7621251,
-      "likes": 40735,
+      "views": 7621984,
+      "likes": 40736,
       "thumbnail": "https://i.ytimg.com/vi/U57CNxSgoss/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -1977,14 +2055,15 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Below"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/285322"
     },
     {
       "id": "pwvpMfXCTHc",
       "title": "Tip Toe | Official Trailer | STARZ",
       "channelTitle": "STARZ",
       "publishedAt": "2026-09-09T16:00:08Z",
-      "views": 93859,
+      "views": 93948,
       "likes": 583,
       "thumbnail": "https://i.ytimg.com/vi/pwvpMfXCTHc/maxresdefault.jpg",
       "audioLanguage": "en",
@@ -2003,15 +2082,16 @@
           "label": "Where to watch",
           "url": "https://www.justwatch.com/us/search?q=Tip%20Toe"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/286617"
     },
     {
       "id": "jkUw2nh6fT0",
       "title": "Carrie – Official Trailer | Prime Video",
       "channelTitle": "Prime Video",
       "publishedAt": "2026-09-09T12:59:48Z",
-      "views": 17227419,
-      "likes": 57785,
+      "views": 17228222,
+      "likes": 57787,
       "thumbnail": "https://i.ytimg.com/vi/jkUw2nh6fT0/maxresdefault.jpg",
       "audioLanguage": "en",
       "language": "en",
@@ -2029,14 +2109,15 @@
           "label": "Watch on Prime Video",
           "url": "https://www.amazon.com/s?k=Carrie&i=instant-video"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/288673"
     },
     {
       "id": "wRbxI9muoIw",
       "title": "S.W.A.T. Exiles | Official Trailer | STARZ",
       "channelTitle": "STARZ",
       "publishedAt": "2026-09-02T17:00:04Z",
-      "views": 579478,
+      "views": 579710,
       "likes": 5047,
       "thumbnail": "https://i.ytimg.com/vi/wRbxI9muoIw/maxresdefault.jpg",
       "audioLanguage": "en",
@@ -2055,15 +2136,16 @@
           "label": "Where to watch",
           "url": "https://www.justwatch.com/us/search?q=S.W.A.T.%20Exiles"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/292742"
     },
     {
       "id": "M9NWvGZViCg",
       "title": "East of Eden | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-09-02T12:30:02Z",
-      "views": 7151011,
-      "likes": 38550,
+      "views": 7152140,
+      "likes": 38553,
       "thumbnail": "https://i.ytimg.com/vi/M9NWvGZViCg/maxresdefault.jpg",
       "audioLanguage": "en-US",
       "language": "en",
@@ -2081,7 +2163,8 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=East%20of%20Eden"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/258165"
     },
     {
       "id": "V-pndoeDuKA",
@@ -2107,14 +2190,15 @@
           "label": "Where to watch",
           "url": "https://www.justwatch.com/us/search?q=Kill%20Jackie"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/284558"
     },
     {
       "id": "9HFLEy-nSro",
       "title": "Outside | Official Trailer | Netflix",
       "channelTitle": "Netflix",
       "publishedAt": "2026-08-30T18:00:00Z",
-      "views": 226737,
+      "views": 226753,
       "likes": 2188,
       "thumbnail": "https://i.ytimg.com/vi/9HFLEy-nSro/maxresdefault.jpg",
       "audioLanguage": "en-US",
@@ -2133,7 +2217,8 @@
           "label": "Watch on Netflix",
           "url": "https://www.netflix.com/search?q=Outside"
         }
-      ]
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/333016"
     }
   ]
 }
