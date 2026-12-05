@@ -173,6 +173,23 @@ test("title page has a TMDB link that opens in a new tab", () => {
   const html = moviePage({ ...pageModel(m), config: {} }, { siteUrl: "https://trailerfeed.io", section: SECTIONS[0] });
   assert.match(html, /<a class="btn btn-tmdb" href="https:\/\/www\.themoviedb\.org\/movie\/1170608" target="_blank" rel="noopener">View on TMDB<\/a>/);
   const game = moviePage({ ...pageModel(groupMovies([{ ...t, tmdbId: undefined }])[0]), config: {} }, { siteUrl: "https://trailerfeed.io", section: SECTIONS[2] });
-  assert.doesNotMatch(game, /btn-tmdb/);
+  assert.doesNotMatch(game, /themoviedb\.org\/(movie|search)/);
+  assert.match(game, />Search on IGDB<\/a>/);
   assert.match(game, /class="tmdb-credit"[^>]*><img src="..\/..\/brand\/tmdb-logo.svg" alt="TMDB"/);
+});
+
+test("igdbUrl links a known slug, searches otherwise, and title pages show it for games", async () => {
+  const { igdbUrl, igdbKey } = await import("../build-pages.mjs");
+  const igdb = { [igdbKey("Hollow Knight: Silksong")]: { slug: "hollow-knight-silksong" }, [igdbKey("Nope")]: { slug: "" } };
+  assert.equal(igdbUrl("Hollow Knight: Silksong", igdb), "https://www.igdb.com/games/hollow-knight-silksong");
+  assert.equal(igdbUrl("hollow knight silksong", igdb), "https://www.igdb.com/games/hollow-knight-silksong");
+  assert.equal(igdbUrl("Nope", igdb), "https://www.igdb.com/search?type=1&q=Nope");
+  assert.equal(igdbUrl("Marvel's Wolverine"), "https://www.igdb.com/search?type=1&q=Marvel's%20Wolverine");
+  const t = { id: "g1", title: "Hollow Knight: Silksong - Launch Trailer", channelTitle: "Team Cherry", publishedAt: "2026-11-20T10:00:00Z", thumbnail: "x.jpg" };
+  const m = { ...pageModel(groupMovies([t])[0]), config: {} };
+  const html = moviePage(m, { siteUrl: "https://trailerfeed.io", section: SECTIONS[2], igdb });
+  assert.match(html, /<a class="btn btn-tmdb" href="https:\/\/www\.igdb\.com\/games\/hollow-knight-silksong" target="_blank" rel="noopener">View on IGDB<\/a>/);
+  const search = moviePage(m, { siteUrl: "https://trailerfeed.io", section: SECTIONS[2] });
+  assert.match(search, /href="https:\/\/www\.igdb\.com\/search\?type=1&amp;q=Hollow%20Knight%3A%20Silksong" target="_blank" rel="noopener">Search on IGDB<\/a>/);
+  assert.doesNotMatch(search, /themoviedb\.org\/(movie|search)/);
 });
