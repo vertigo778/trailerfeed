@@ -42,7 +42,16 @@
       a.className = "btn btn-page"; a.href = t.pagePath || `movies/${encodeURIComponent(t.movieSlug)}/`; a.textContent = TABS[tab].page;
       el.appendChild(a);
     }
+    if (t.tmdbUrl) el.appendChild(tmdbLink(t, "btn btn-tmdb"));
     el.hidden = !el.children.length;
+  }
+  // Link to the title on TMDB (set by the daily build: the title's page, or a search when unmatched).
+  function tmdbLink(t, className) {
+    const a = document.createElement("a");
+    a.className = className; a.href = t.tmdbUrl;
+    a.textContent = t.tmdbUrl.includes("/search/") ? "Search on TMDB" : "View on TMDB";
+    a.target = "_blank"; a.rel = "noopener";
+    return a;
   }
   const isNew = (iso) => Date.now() - new Date(iso) < 2 * 864e5;
 
@@ -123,6 +132,8 @@
     }
     b.addEventListener("click", () => play(t, { autoplay: true, scroll: true }));
     li.appendChild(b);
+    // Outside the card's button: a link can't sit inside a button.
+    if (t.tmdbUrl) li.appendChild(tmdbLink(t, "card-tmdb"));
     return li;
   }
 

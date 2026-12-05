@@ -6,7 +6,7 @@
 //   - sitemap.xml and robots.txt
 // Title pages are permanent: data/pages.json remembers every title, so a page stays up (and keeps its URL)
 // after its trailers age out of the feed.
-//   - adds movieSlug and links (ticket / watch buttons) to each trailer in data/trailers.json
+//   - adds movieSlug, links (ticket / watch buttons) and tmdbUrl to each trailer in data/trailers.json
 // Button URLs come from config/links.json, so affiliate links can be swapped in without code changes.
 // Runs after fetch-trailers.mjs in the daily workflow. No dependencies.
 
@@ -63,6 +63,17 @@ export const SECTIONS = [
 const RESERVED = ["week", "coming-soon"];
 
 const AGGREGATORS = new Set(["IGN", "Rotten Tomatoes Trailers", "KinoCheck.com", "FilmSelect Trailer", "Fandango", "Movieclips Trailers"]);
+
+// The title's TMDB page, from its group key ("tmdb:<id>"), or a TMDB search for its name when the
+// pipeline found no exact TMDB match (so we never link a wrong title). Games aren't on TMDB: no link.
+export function tmdbUrl(key, name, section) {
+  const kind = { movies: "movie", tv: "tv" }[section];
+  if (!kind) return "";
+  const id = /^tmdb:(\d+)$/.exec(key || "")?.[1];
+  if (id) return `https://www.themoviedb.org/${kind}/${id}`;
+  return name ? `https://www.themoviedb.org/search/${kind}?query=${encodeURIComponent(name)}` : "";
+}
+export const tmdbLabel = (url) => (url.includes("/search/") ? "Search on TMDB" : "View on TMDB");
 
 // Group trailers into movies (TMDB id when known, otherwise the movie's name).
 // known: { [key]: slug } from data/pages.json, so a title keeps its URL across runs.
@@ -229,6 +240,7 @@ export function moviePage(m, { siteUrl, now = new Date(), section = SECTIONS[0],
   // A show's first air date says nothing about the season being promoted, so TV pages skip it.
   const releaseLine = m.releaseDate && section.key !== "tv" ? `${released ? past : upcoming} ${fmtDate(m.releaseDate)}` : "";
   const links = linksFor({ ...t, movieTitle: m.name, releaseDate: m.releaseDate }, m.config, now, section.key);
+  const tmdb = tmdbUrl(m.key, m.name, section.key);
   const video = (x) => ({ "@type": "VideoObject", name: x.title, description: trimDesc(m.summary || x.title, 300), thumbnailUrl: x.thumbnail,
     uploadDate: x.publishedAt, embedUrl: `https://www.youtube.com/embed/${x.id}`,
     ...(x.views ? { interactionStatistic: { "@type": "InteractionCounter", interactionType: { "@type": "WatchAction" }, userInteractionCount: x.views } } : {}) });
@@ -260,7 +272,7 @@ export function moviePage(m, { siteUrl, now = new Date(), section = SECTIONS[0],
         <p class="sub">${esc(t.channelTitle)}${releaseLine ? ` · <span class="release">${esc(releaseLine)}</span>` : ""}</p>
         ${facts ? `<p class="facts">${esc(facts)}</p>` : ""}
         ${m.summary ? `<p class="summary">${esc(m.summary)}</p>` : ""}
-        ${links.length ? `<div class="actions">${links.map((l) => `<a class="btn btn-${l.kind}" href="${esc(l.url)}" target="_blank" rel="sponsored noopener">${esc(l.label)}</a>`).join("")}</div>` : ""}
+        ${links.length || tmdb ? `<div class="actions">${links.map((l) => `<a class="btn btn-${l.kind}" href="${esc(l.url)}" target="_blank" rel="sponsored noopener">${esc(l.label)}</a>`).join("")}${tmdb ? `<a class="btn btn-tmdb" href="${esc(tmdb)}" target="_blank" rel="noopener">${tmdbLabel(tmdb)}</a>` : ""}</div>` : ""}
       </div>
     </section>
     ${about ? `<section class="about-title">
@@ -491,6 +503,8 @@ async function main() {
         t.movieSlug = m.slug;
         t.pagePath = `${section.dir}/${m.slug}/`;
         t.links = linksFor({ ...t, movieTitle: m.name, releaseDate: m.releaseDate }, config, now, section.key);
+        const tmdb = tmdbUrl(m.key, m.name, section.key);
+        if (tmdb) t.tmdbUrl = tmdb; else delete t.tmdbUrl;
       }
     }
     // Weekly roundups from every remembered trailer.
