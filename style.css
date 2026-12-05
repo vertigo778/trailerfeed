@@ -64,6 +64,8 @@ h1, h2, .week-head { font-family: var(--display); font-stretch: 112%; letter-spa
 .card-tmdb:hover, .card-tmdb:focus-visible { color: var(--accent); text-decoration: underline; }
 
 .foot { color: var(--muted); font-size: 0.8rem; padding-top: 40px; padding-bottom: 32px; }
+.tmdb-credit { display: inline-block; vertical-align: -1px; margin-right: 4px; }
+.tmdb-credit img, .tmdb-logo { display: block; height: auto; }
 
 @media (max-width: 600px) {
   .player { border-radius: 0; margin: 0 -16px; }

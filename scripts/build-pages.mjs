@@ -212,7 +212,7 @@ const footer = (up) => `${SUBSCRIBE}  <footer class="foot">
     <div class="foot-brand"><img src="${up}brand/mark.svg" alt="" width="26" height="24"><span><strong>Trailerfeed</strong> · New movie, TV and game trailers, every day · <a href="mailto:help@trailerfeed.io">help@trailerfeed.io</a></span></div>
     <nav class="foot-links" aria-label="Site"><a href="${up}movies/">All movie trailers</a><a href="${up}tv/">All TV trailers</a><a href="${up}games/">All game trailers</a><a href="${up}about/">About</a><a href="${up}privacy/">Privacy policy</a><a href="${up}disclosure/">Affiliate disclosure</a><a href="${up}feed.xml">RSS</a></nav>
     <p class="disclosure">We may earn a commission from ticket and streaming links. <a href="${up}disclosure/">Learn more</a></p>
-    <p>Trailers are embedded from YouTube. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    <p>Trailers are embedded from YouTube. <a class="tmdb-credit" href="https://www.themoviedb.org/" target="_blank" rel="noopener"><img src="${up}brand/tmdb-logo.svg" alt="TMDB" width="82" height="11"></a> This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
   </footer>
 </body>
 </html>

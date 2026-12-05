@@ -173,5 +173,6 @@ test("title page has a TMDB link that opens in a new tab", () => {
   const html = moviePage({ ...pageModel(m), config: {} }, { siteUrl: "https://trailerfeed.io", section: SECTIONS[0] });
   assert.match(html, /<a class="btn btn-tmdb" href="https:\/\/www\.themoviedb\.org\/movie\/1170608" target="_blank" rel="noopener">View on TMDB<\/a>/);
   const game = moviePage({ ...pageModel(groupMovies([{ ...t, tmdbId: undefined }])[0]), config: {} }, { siteUrl: "https://trailerfeed.io", section: SECTIONS[2] });
-  assert.doesNotMatch(game, /themoviedb/);
+  assert.doesNotMatch(game, /btn-tmdb/);
+  assert.match(game, /class="tmdb-credit"[^>]*><img src="..\/..\/brand\/tmdb-logo.svg" alt="TMDB"/);
 });
