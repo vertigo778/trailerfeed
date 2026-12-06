@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://trailerfeed.io/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://trailerfeed.io/movies/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://trailerfeed.io/tv/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://trailerfeed.io/games/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://trailerfeed.io/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://trailerfeed.io/movies/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://trailerfeed.io/tv/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://trailerfeed.io/about/</loc></url>
   <url><loc>https://trailerfeed.io/privacy/</loc></url>
   <url><loc>https://trailerfeed.io/disclosure/</loc></url>
@@ -102,7 +102,7 @@
   <url><loc>https://trailerfeed.io/movies/week/2026-09-14/</loc><lastmod>2026-09-17</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/week/2026-09-07/</loc><lastmod>2026-09-13</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/week/2026-08-31/</loc><lastmod>2026-09-03</lastmod></url>
-  <url><loc>https://trailerfeed.io/movies/coming-soon/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://trailerfeed.io/movies/coming-soon/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/the-twin/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/mark-rober-s-schooled/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/power-origins/</loc><lastmod>2026-12-02</lastmod></url>
@@ -478,5 +478,5 @@
   <url><loc>https://trailerfeed.io/games/week/2026-09-14/</loc><lastmod>2026-09-20</lastmod></url>
   <url><loc>https://trailerfeed.io/games/week/2026-09-07/</loc><lastmod>2026-09-13</lastmod></url>
   <url><loc>https://trailerfeed.io/games/week/2026-08-31/</loc><lastmod>2026-09-06</lastmod></url>
-  <url><loc>https://trailerfeed.io/games/coming-soon/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/coming-soon/</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>
