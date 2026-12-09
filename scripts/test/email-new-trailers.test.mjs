@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pickNew, subjectFor, bodyFor, sendEmail, movieKeys, isAnnouncement, recordMovies } from "../email-new-trailers.mjs";
+import { pickNew, subjectFor, bodyFor, sendEmail, movieKeys, releaseOf, isAnnouncement, recordMovies } from "../email-new-trailers.mjs";
 
 const now = new Date("2026-11-30T12:00:00Z");
 const t = (id, extra = {}) => ({ id, title: `${id} - Official Trailer`, publishedAt: "2026-11-29T10:00:00Z", views: 100, ...extra });
@@ -54,36 +54,54 @@ test("game trailers in the movie feed are never emailed", async () => {
   assert.deepEqual(pickNew(feed, {}, { now, games }).map((t) => t.id), ["b"]);
 });
 
-test("a film already emailed is skipped when another upload of its trailer arrives", () => {
-  // Dec 9 01:17 UTC: Sony's Spider-Verse trailer and Warner's Godzilla teaser were new video ids,
-  // but both films had gone out the day before in other uploads.
+const spidey = { tmdbId: 911916, movieSlug: "spider-man-beyond-the-spider-verse", publishedAt: "2026-12-08T17:00:00Z" };
+
+test("the same teaser or trailer is not emailed again in another upload", () => {
+  // Dec 9 01:17 UTC: Sony's upload of the Spider-Verse trailer went out after Marvel's upload of it.
   const now = new Date("2026-12-09T01:17:47Z");
-  const emailedMovies = recordMovies({}, [
-    { tmdbId: 911916, movieSlug: "spider-man-beyond-the-spider-verse" },
-    { tmdbId: 1288438, movieSlug: "godzilla-x-kong-supernova" },
-  ], { now: new Date("2026-12-08T09:17:40Z") });
+  const emailedMovies = recordMovies({}, [{ ...spidey, title: "Spider-Man: Beyond the Spider-Verse | Official Trailer" }], { now: new Date("2026-12-08T09:17:40Z") });
   const feed = [
-    t("pDFKv81BxFU", { tmdbId: 911916, movieSlug: "spider-man-beyond-the-spider-verse", publishedAt: "2026-12-08T17:00:00Z" }),
-    t("7-H5jiGZeTM", { tmdbId: 1288438, movieSlug: "godzilla-x-kong-supernova", publishedAt: "2026-12-08T17:00:00Z" }),
+    t("pDFKv81BxFU", { ...spidey, title: "Spider-Man: Beyond the Spider-Verse - Official Trailer" }),
     t("J1rximt1bEQ", { tmdbId: 1442761, movieSlug: "slayground", publishedAt: "2026-12-08T17:00:00Z" }),
   ];
   assert.deepEqual(pickNew(feed, {}, { now, emailedMovies }).map((x) => x.id), ["J1rximt1bEQ"]);
 });
 
+test("a film's trailer still goes out after its teaser, and Trailer 2 after Trailer 1", () => {
+  const now = new Date("2026-12-09T01:17:47Z");
+  const emailedMovies = recordMovies({}, [{ ...spidey, title: "SPIDER-MAN: BEYOND THE SPIDER-VERSE Official Teaser Trailer (2027)" }], { now: new Date("2026-12-05T01:17:37Z") });
+  const pick = (title) => pickNew([t("v", { ...spidey, title })], {}, { now, emailedMovies }).map((x) => x.id);
+  assert.deepEqual(pick("Spider-Man: Beyond the Spider-Verse - Official Location Found Teaser Trailer (2027)"), []);
+  assert.deepEqual(pick("Spider-Man: Beyond the Spider-Verse | Official Trailer"), ["v"]);
+  assert.deepEqual(pick("Spider-Man: Beyond the Spider-Verse | Teaser 2"), ["v"]);
+  const after = recordMovies(emailedMovies, [{ ...spidey, title: "Official Trailer" }], { now });
+  assert.deepEqual(pickNew([t("w", { ...spidey, title: "Official Trailer 2" })], {}, { now, emailedMovies: after }).map((x) => x.id), ["w"]);
+  assert.deepEqual(pickNew([t("w", { ...spidey, title: "Final Trailer" })], {}, { now, emailedMovies: after }).map((x) => x.id), ["w"]);
+});
+
+test("an unnumbered upload matches a numbered one of the same kind", () => {
+  // IGN posted "Teaser Trailer 2" on Nov 30; the Star Wars channel's "Teaser Trailer" followed Dec 1.
+  const sw = { tmdbId: 1417668, movieSlug: "star-wars-starfighter", publishedAt: "2026-12-01T00:00:00Z" };
+  const now = new Date("2026-12-01T09:17:37Z");
+  const emailedMovies = recordMovies({}, [{ ...sw, title: "Star Wars: Starfighter - Official Teaser Trailer 2 (2027)" }], { now: new Date("2026-11-30T21:46:10Z") });
+  assert.deepEqual(pickNew([t("x", { ...sw, title: "Star Wars: Starfighter | Teaser Trailer | In Theaters May 28, 2027" })], {}, { now, emailedMovies }), []);
+});
+
+test("releaseOf reads kind and number", () => {
+  assert.deepEqual(releaseOf({ title: "Dune | Official Teaser Trailer 2" }), { kind: "teaser", n: 2 });
+  assert.deepEqual(releaseOf({ title: "River | Official Trailer 2" }), { kind: "trailer", n: 2 });
+  assert.deepEqual(releaseOf({ title: "Dune - 2nd Trailer" }), { kind: "trailer", n: 2 });
+  assert.deepEqual(releaseOf({ title: "Dune | Final Trailer" }), { kind: "final", n: null });
+  assert.deepEqual(releaseOf({ title: "Dune | TV Spot" }), { kind: "spot", n: null });
+  assert.deepEqual(releaseOf({ title: "Slayground | Official Trailer HD | A24" }), { kind: "trailer", n: null });
+});
+
 test("a film matches by TMDB id or by slug", () => {
   const now = new Date("2026-12-09T00:00:00Z");
   const feed = [t("x", { tmdbId: 7, movieSlug: "renamed", publishedAt: "2026-12-08T00:00:00Z" }), t("y", { movieSlug: "no-tmdb", publishedAt: "2026-12-08T00:00:00Z" })];
-  const emailedMovies = { "tmdb:7": "2026-12-01T00:00:00Z", "slug:no-tmdb": "2026-12-01T00:00:00Z" };
+  const emailedMovies = { "tmdb:7|trailer|1": "2026-12-01T00:00:00Z", "slug:no-tmdb|trailer|1": "2026-12-01T00:00:00Z" };
   assert.deepEqual(pickNew(feed, {}, { now, emailedMovies }), []);
   assert.deepEqual(movieKeys({ id: "v" }), ["video:v"]);
-});
-
-test("a film can go out again once the cooldown has passed", () => {
-  const now = new Date("2026-12-09T00:00:00Z");
-  const feed = [t("x", { tmdbId: 7, publishedAt: "2026-12-08T00:00:00Z" })];
-  const emailedMovies = { "tmdb:7": "2026-11-01T00:00:00Z" };
-  assert.deepEqual(pickNew(feed, {}, { now, emailedMovies, cooldownDays: 30 }).map((x) => x.id), ["x"]);
-  assert.deepEqual(pickNew(feed, {}, { now, emailedMovies, cooldownDays: 60 }), []);
 });
 
 test("one film counts once per email even if uploads disagree on slug", () => {
@@ -99,7 +117,7 @@ test("'trailer tomorrow' announcement clips are not emailed", () => {
   assert.deepEqual(pickNew(feed, {}, { now }), []);
 });
 
-test("recordMovies stamps every key and forgets old films", () => {
-  const out = recordMovies({ "tmdb:1": "2026-01-01T00:00:00Z" }, [{ tmdbId: 2, movieSlug: "two" }], { now, keepDays: 120 });
-  assert.deepEqual(out, { "tmdb:2": now.toISOString(), "slug:two": now.toISOString() });
+test("recordMovies stamps each film key with the release and forgets old ones", () => {
+  const out = recordMovies({ "tmdb:1|trailer|1": "2025-01-01T00:00:00Z" }, [{ tmdbId: 2, movieSlug: "two", title: "Two | Teaser 2" }], { now, keepDays: 365 });
+  assert.deepEqual(out, { "tmdb:2|teaser|2": now.toISOString(), "slug:two|teaser|2": now.toISOString() });
 });
