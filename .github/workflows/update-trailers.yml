@@ -92,6 +92,7 @@ jobs:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           NEWSLETTER_STATUS: ${{ vars.NEWSLETTER_STATUS }} # set to "draft" to review emails in Buttondown before they go out
           NEWSLETTER_MAX_AGE_DAYS: ${{ vars.NEWSLETTER_MAX_AGE_DAYS }}
+          NEWSLETTER_MOVIE_COOLDOWN_DAYS: ${{ vars.NEWSLETTER_MOVIE_COOLDOWN_DAYS }}
           BACKFILL_WEEKS: ${{ inputs.backfill_weeks }}
           SITE_URL: ${{ vars.SITE_URL }}
         run: node scripts/email-new-trailers.mjs

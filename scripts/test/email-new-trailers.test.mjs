@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pickNew, subjectFor, bodyFor, sendEmail } from "../email-new-trailers.mjs";
+import { pickNew, subjectFor, bodyFor, sendEmail, movieKeys, isAnnouncement, recordMovies } from "../email-new-trailers.mjs";
 
 const now = new Date("2026-11-30T12:00:00Z");
 const t = (id, extra = {}) => ({ id, title: `${id} - Official Trailer`, publishedAt: "2026-11-29T10:00:00Z", views: 100, ...extra });
@@ -52,4 +52,54 @@ test("game trailers in the movie feed are never emailed", async () => {
     { id: "c", title: "Phantom Blade Zero - Official Launch Trailer", channelTitle: "IGN", publishedAt: "2026-12-03T15:00:00Z", views: 1e6, descriptionSummary: "Check out action-packed gameplay." },
   ];
   assert.deepEqual(pickNew(feed, {}, { now, games }).map((t) => t.id), ["b"]);
+});
+
+test("a film already emailed is skipped when another upload of its trailer arrives", () => {
+  // Dec 9 01:17 UTC: Sony's Spider-Verse trailer and Warner's Godzilla teaser were new video ids,
+  // but both films had gone out the day before in other uploads.
+  const now = new Date("2026-12-09T01:17:47Z");
+  const emailedMovies = recordMovies({}, [
+    { tmdbId: 911916, movieSlug: "spider-man-beyond-the-spider-verse" },
+    { tmdbId: 1288438, movieSlug: "godzilla-x-kong-supernova" },
+  ], { now: new Date("2026-12-08T09:17:40Z") });
+  const feed = [
+    t("pDFKv81BxFU", { tmdbId: 911916, movieSlug: "spider-man-beyond-the-spider-verse", publishedAt: "2026-12-08T17:00:00Z" }),
+    t("7-H5jiGZeTM", { tmdbId: 1288438, movieSlug: "godzilla-x-kong-supernova", publishedAt: "2026-12-08T17:00:00Z" }),
+    t("J1rximt1bEQ", { tmdbId: 1442761, movieSlug: "slayground", publishedAt: "2026-12-08T17:00:00Z" }),
+  ];
+  assert.deepEqual(pickNew(feed, {}, { now, emailedMovies }).map((x) => x.id), ["J1rximt1bEQ"]);
+});
+
+test("a film matches by TMDB id or by slug", () => {
+  const now = new Date("2026-12-09T00:00:00Z");
+  const feed = [t("x", { tmdbId: 7, movieSlug: "renamed", publishedAt: "2026-12-08T00:00:00Z" }), t("y", { movieSlug: "no-tmdb", publishedAt: "2026-12-08T00:00:00Z" })];
+  const emailedMovies = { "tmdb:7": "2026-12-01T00:00:00Z", "slug:no-tmdb": "2026-12-01T00:00:00Z" };
+  assert.deepEqual(pickNew(feed, {}, { now, emailedMovies }), []);
+  assert.deepEqual(movieKeys({ id: "v" }), ["video:v"]);
+});
+
+test("a film can go out again once the cooldown has passed", () => {
+  const now = new Date("2026-12-09T00:00:00Z");
+  const feed = [t("x", { tmdbId: 7, publishedAt: "2026-12-08T00:00:00Z" })];
+  const emailedMovies = { "tmdb:7": "2026-11-01T00:00:00Z" };
+  assert.deepEqual(pickNew(feed, {}, { now, emailedMovies, cooldownDays: 30 }).map((x) => x.id), ["x"]);
+  assert.deepEqual(pickNew(feed, {}, { now, emailedMovies, cooldownDays: 60 }), []);
+});
+
+test("one film counts once per email even if uploads disagree on slug", () => {
+  const feed = [t("a", { tmdbId: 5, movieSlug: "doom", views: 10 }), t("b", { tmdbId: 5, movieSlug: "avengers-doom", views: 20 })];
+  assert.deepEqual(pickNew(feed, {}, { now }).map((x) => x.id), ["b"]);
+});
+
+test("'trailer tomorrow' announcement clips are not emailed", () => {
+  assert.ok(isAnnouncement({ title: '"Godzilla x Kong: Supernova | Teaser Trailer Tomorrow "' }));
+  assert.ok(isAnnouncement({ title: "Sonic the Hedgehog 4 | Trailer Tomorrow (2027 movie)" }));
+  assert.ok(!isAnnouncement({ title: "Godzilla x Kong: Supernova | Official Teaser Trailer" }));
+  const feed = [t("x", { title: "Sonic the Hedgehog 4 | Trailer Tomorrow", movieSlug: "sonic" })];
+  assert.deepEqual(pickNew(feed, {}, { now }), []);
+});
+
+test("recordMovies stamps every key and forgets old films", () => {
+  const out = recordMovies({ "tmdb:1": "2026-01-01T00:00:00Z" }, [{ tmdbId: 2, movieSlug: "two" }], { now, keepDays: 120 });
+  assert.deepEqual(out, { "tmdb:2": now.toISOString(), "slug:two": now.toISOString() });
 });
