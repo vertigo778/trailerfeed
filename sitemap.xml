@@ -115,6 +115,8 @@
   <url><loc>https://trailerfeed.io/movies/week/2026-09-07/</loc><lastmod>2026-09-13</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/week/2026-08-31/</loc><lastmod>2026-09-03</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/coming-soon/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://trailerfeed.io/tv/secret-level/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://trailerfeed.io/tv/the-emperor-returns-marvel-rivals/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/a-knight-of-the-seven-kingdoms/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/bloodaxe/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/the-spot/</loc><lastmod>2026-12-10</lastmod></url>
@@ -208,7 +210,7 @@
   <url><loc>https://trailerfeed.io/tv/kill-jackie/</loc><lastmod>2026-09-02</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/s-w-a-t-exiles/</loc><lastmod>2026-09-02</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/outside/</loc><lastmod>2026-08-30</lastmod></url>
-  <url><loc>https://trailerfeed.io/tv/week/2026-12-07/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://trailerfeed.io/tv/week/2026-12-07/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/week/2026-11-30/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/week/2026-11-23/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/week/2026-11-16/</loc><lastmod>2026-11-20</lastmod></url>
@@ -224,15 +226,25 @@
   <url><loc>https://trailerfeed.io/tv/week/2026-09-07/</loc><lastmod>2026-09-13</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/week/2026-08-31/</loc><lastmod>2026-09-02</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/week/2026-08-24/</loc><lastmod>2026-08-30</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/atomic-heart-the-cube/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/back-4-blood-2/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://trailerfeed.io/games/bioshock-memento-mori/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://trailerfeed.io/games/bioshock-remake/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/c2135/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/clutch/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://trailerfeed.io/games/cyberpunk-night-city-stories/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://trailerfeed.io/games/dead-rising-wreckoning/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/exodus/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://trailerfeed.io/games/god-of-war-laufey-story/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://trailerfeed.io/games/injustice-3/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://trailerfeed.io/games/it-takes-another-two/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://trailerfeed.io/games/judas/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/metro-2039/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/nakwon-last-paradise/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://trailerfeed.io/games/resident-evil-requiem-echoes-of-spencer/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/resident-evil-veronica/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/resident-evil-fragments/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/spyro-a-realm-beyond/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://trailerfeed.io/games/star-wars-knights-of-the-old-republic-remake/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://trailerfeed.io/games/the-duskbloods/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://trailerfeed.io/games/the-lord-of-the-rings-legolas/</loc><lastmod>2026-12-11</lastmod></url>
@@ -240,6 +252,7 @@
   <url><loc>https://trailerfeed.io/games/the-witcher-4-world-on-the-brink-the-game-awards-2026-cinematic/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://trailerfeed.io/games/koshmar-the-last-reverie/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://trailerfeed.io/games/dokev/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/mr-records/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://trailerfeed.io/games/talaka/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://trailerfeed.io/games/twin-peaks-the-game/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://trailerfeed.io/games/ananta/</loc><lastmod>2026-12-08</lastmod></url>
@@ -508,7 +521,6 @@
   <url><loc>https://trailerfeed.io/games/lego-playstation/</loc><lastmod>2026-09-03</lastmod></url>
   <url><loc>https://trailerfeed.io/games/maneater-2/</loc><lastmod>2026-09-03</lastmod></url>
   <url><loc>https://trailerfeed.io/games/marvel-s-wolverine/</loc><lastmod>2026-09-03</lastmod></url>
-  <url><loc>https://trailerfeed.io/games/metro-2039/</loc><lastmod>2026-09-03</lastmod></url>
   <url><loc>https://trailerfeed.io/games/monster-hunter-wilds-ascendance-1st/</loc><lastmod>2026-09-03</lastmod></url>
   <url><loc>https://trailerfeed.io/games/orbitals/</loc><lastmod>2026-09-03</lastmod></url>
   <url><loc>https://trailerfeed.io/games/rhapsody-in-scarlet/</loc><lastmod>2026-09-03</lastmod></url>
