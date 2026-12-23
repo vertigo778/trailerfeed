@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://trailerfeed.io/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://trailerfeed.io/movies/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://trailerfeed.io/tv/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://trailerfeed.io/games/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://trailerfeed.io/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://trailerfeed.io/movies/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://trailerfeed.io/tv/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://trailerfeed.io/about/</loc></url>
   <url><loc>https://trailerfeed.io/privacy/</loc></url>
   <url><loc>https://trailerfeed.io/disclosure/</loc></url>
@@ -125,7 +125,7 @@
   <url><loc>https://trailerfeed.io/movies/week/2026-09-14/</loc><lastmod>2026-09-17</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/week/2026-09-07/</loc><lastmod>2026-09-13</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/week/2026-08-31/</loc><lastmod>2026-09-03</lastmod></url>
-  <url><loc>https://trailerfeed.io/movies/coming-soon/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://trailerfeed.io/movies/coming-soon/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/the-pitt/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/the-rookie/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/tyler-perry-s-zatima/</loc><lastmod>2026-12-17</lastmod></url>
@@ -253,13 +253,16 @@
   <url><loc>https://trailerfeed.io/games/avatar-legends-the-fighting-game-tagah/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://trailerfeed.io/games/honkai-star-rail-zenless-zone-zero-collab/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://trailerfeed.io/games/cyberpunk-night-city-stories/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/dimensionals/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://trailerfeed.io/games/injustice-3-pre-order/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://trailerfeed.io/games/raft-the-deep/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://trailerfeed.io/games/vindictus-defying-fate-open-beta-test/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://trailerfeed.io/games/falling-frontier/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://trailerfeed.io/games/gungrave-g-o-r-e-blood-heat/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://trailerfeed.io/games/radcity/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/tiny-bookshop-arts-and-crafts-expansion/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://trailerfeed.io/games/armatus/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/dokev/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://trailerfeed.io/games/mega-man-dual-override/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://trailerfeed.io/games/squadron-42/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://trailerfeed.io/games/yooka-laylee-and-the-impossible-lair-definitive-edition/</loc><lastmod>2026-12-16</lastmod></url>
@@ -314,7 +317,6 @@
   <url><loc>https://trailerfeed.io/games/vindictus-defying-fate/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://trailerfeed.io/games/witchfire/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://trailerfeed.io/games/koshmar-the-last-reverie/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://trailerfeed.io/games/dokev/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://trailerfeed.io/games/mr-records/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://trailerfeed.io/games/talaka/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://trailerfeed.io/games/twin-peaks-the-game/</loc><lastmod>2026-12-09</lastmod></url>
@@ -606,5 +608,5 @@
   <url><loc>https://trailerfeed.io/games/week/2026-09-14/</loc><lastmod>2026-09-20</lastmod></url>
   <url><loc>https://trailerfeed.io/games/week/2026-09-07/</loc><lastmod>2026-09-13</lastmod></url>
   <url><loc>https://trailerfeed.io/games/week/2026-08-31/</loc><lastmod>2026-09-06</lastmod></url>
-  <url><loc>https://trailerfeed.io/games/coming-soon/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/coming-soon/</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>
