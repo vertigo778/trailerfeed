@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://trailerfeed.io/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://trailerfeed.io/movies/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://trailerfeed.io/tv/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://trailerfeed.io/games/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://trailerfeed.io/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://trailerfeed.io/movies/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://trailerfeed.io/tv/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://trailerfeed.io/about/</loc></url>
   <url><loc>https://trailerfeed.io/privacy/</loc></url>
   <url><loc>https://trailerfeed.io/disclosure/</loc></url>
@@ -126,9 +126,10 @@
   <url><loc>https://trailerfeed.io/movies/week/2026-09-14/</loc><lastmod>2026-09-17</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/week/2026-09-07/</loc><lastmod>2026-09-13</lastmod></url>
   <url><loc>https://trailerfeed.io/movies/week/2026-08-31/</loc><lastmod>2026-09-03</lastmod></url>
-  <url><loc>https://trailerfeed.io/movies/coming-soon/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://trailerfeed.io/movies/coming-soon/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/3-body-problem/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/the-pitt/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://trailerfeed.io/tv/free-bert/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/the-rookie/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/tyler-perry-s-zatima/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://trailerfeed.io/tv/mayor-of-kingstown/</loc><lastmod>2026-12-15</lastmod></url>
@@ -258,13 +259,16 @@
   <url><loc>https://trailerfeed.io/games/cyubevr-update-60/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://trailerfeed.io/games/cyberpunk-night-city-stories/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://trailerfeed.io/games/dimensionals/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/echoes-of-aincrad-genesis-maidens/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://trailerfeed.io/games/injustice-3-pre-order/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://trailerfeed.io/games/quasimorph-xbox/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://trailerfeed.io/games/raft-the-deep/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://trailerfeed.io/games/vindictus-defying-fate-open-beta-test/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/1666-amsterdam/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://trailerfeed.io/games/falling-frontier/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://trailerfeed.io/games/fireworks-mania/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://trailerfeed.io/games/gungrave-g-o-r-e-blood-heat/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/nioh-3-bloody-insurrection-dlc/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://trailerfeed.io/games/radcity/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://trailerfeed.io/games/tiny-bookshop-arts-and-crafts-expansion/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://trailerfeed.io/games/armatus/</loc><lastmod>2026-12-16</lastmod></url>
@@ -614,5 +618,5 @@
   <url><loc>https://trailerfeed.io/games/week/2026-09-14/</loc><lastmod>2026-09-20</lastmod></url>
   <url><loc>https://trailerfeed.io/games/week/2026-09-07/</loc><lastmod>2026-09-13</lastmod></url>
   <url><loc>https://trailerfeed.io/games/week/2026-08-31/</loc><lastmod>2026-09-06</lastmod></url>
-  <url><loc>https://trailerfeed.io/games/coming-soon/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://trailerfeed.io/games/coming-soon/</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>
